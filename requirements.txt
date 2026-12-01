@@ -1,0 +1,4 @@
+numpy==2.3.5
+pandas==2.2.3
+rdkit==2026.9.3
+torch==2.7.1
