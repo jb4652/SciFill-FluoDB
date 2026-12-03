@@ -2,6 +2,8 @@
 
 用异构图补齐 FluoDB-Lite 的光物理属性，并在独立的实测标签上检验填补的下游价值。数据口径和论文基准见 [数据审计](docs/fluodb-audit.md)，实测对照见 [实验结果](docs/experiment-results.md)。
 
+初次阅读可以从 [实验入门详解](docs/experiment-walkthrough.md) 开始。
+
 ## 运行实验
 
 使用 Python 3.12。将 Figshare 中的 `data.zip` 解压，取 `data/FluoDB-Lite.csv`。CPU 环境可以先从 PyTorch CPU 镜像安装 PyTorch，再安装其余依赖。
