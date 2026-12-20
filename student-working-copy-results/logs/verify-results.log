@@ -1,0 +1,6 @@
+student-working-copy-results rows 49851 split sizes [34895, 4985, 9971] masked counts [4391, 3584, 2758, 3672]
+smoke rows 1800 split sizes [1260, 180, 360] masked counts [154, 122, 94, 137]
+abs 225 FLSF predictions per variant align with truth
+emi 175 FLSF predictions per variant align with truth
+plqy 148 FLSF predictions per variant align with truth
+e_log 207 FLSF predictions per variant align with truth

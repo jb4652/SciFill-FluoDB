@@ -1,0 +1,64 @@
+Fold 0
+Model 0 best validation mae = 79.213603 on epoch 0
+Model 0 test mae = 80.508721
+Ensemble test mae = 80.508721
+1-fold cross validation
+	Seed 0 ==> test mae = 80.508721
+Overall test mae = 80.508721 +/- 0.000000
+Elapsed time = 0:00:09
+Fold 0
+Model 0 best validation mae = 79.781352 on epoch 0
+Model 0 test mae = 66.765035
+Ensemble test mae = 66.765035
+1-fold cross validation
+	Seed 0 ==> test mae = 66.765035
+Overall test mae = 66.765035 +/- 0.000000
+Elapsed time = 0:00:05
+Fold 0
+Model 0 best validation mae = 0.286124 on epoch 0
+Model 0 test mae = 0.254959
+Ensemble test mae = 0.254959
+1-fold cross validation
+	Seed 0 ==> test mae = 0.254959
+Overall test mae = 0.254959 +/- 0.000000
+Elapsed time = 0:00:04
+Fold 0
+Model 0 best validation mae = 0.835289 on epoch 0
+Model 0 test mae = 1.021802
+Ensemble test mae = 1.021802
+1-fold cross validation
+	Seed 0 ==> test mae = 1.021802
+Overall test mae = 1.021802 +/- 0.000000
+Elapsed time = 0:00:06
+Fold 0
+Model 0 best validation mae = 70.344777 on epoch 0
+Model 0 test mae = 60.105587
+Ensemble test mae = 60.105587
+1-fold cross validation
+	Seed 0 ==> test mae = 60.105587
+Overall test mae = 60.105587 +/- 0.000000
+Elapsed time = 0:00:16
+Fold 0
+Model 0 best validation mae = 72.559550 on epoch 0
+Model 0 test mae = 59.510009
+Ensemble test mae = 59.510009
+1-fold cross validation
+	Seed 0 ==> test mae = 59.510009
+Overall test mae = 59.510009 +/- 0.000000
+Elapsed time = 0:00:13
+Fold 0
+Model 0 best validation mae = 0.292641 on epoch 0
+Model 0 test mae = 0.240024
+Ensemble test mae = 0.240024
+1-fold cross validation
+	Seed 0 ==> test mae = 0.240024
+Overall test mae = 0.240024 +/- 0.000000
+Elapsed time = 0:00:11
+Fold 0
+Model 0 best validation mae = 0.718322 on epoch 0
+Model 0 test mae = 0.732057
+Ensemble test mae = 0.732057
+1-fold cross validation
+	Seed 0 ==> test mae = 0.732057
+Overall test mae = 0.732057 +/- 0.000000
+Elapsed time = 0:00:21

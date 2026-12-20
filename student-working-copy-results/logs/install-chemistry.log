@@ -1,0 +1,23 @@
+WARNING: The directory '/home/agent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Collecting rdkit==2023.9.5
+  Downloading rdkit-2023.9.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.9 kB)
+Collecting numpy<2
+  Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Requirement already satisfied: Pillow in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from rdkit==2023.9.5) (13.0.0)
+Downloading rdkit-2023.9.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (34.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 34.3/34.3 MB 53.0 MB/s eta 0:00:00
+Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.0/18.0 MB 82.7 MB/s eta 0:00:00
+Installing collected packages: numpy, rdkit
+  Attempting uninstall: numpy
+    Found existing installation: numpy 2.3.5
+    Not uninstalling numpy at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages, outside environment /workspace/student-working-copy-results/.venv
+    Can't uninstall 'numpy'. No files were found to uninstall.
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+build123d 0.10.0 requires numpy<3,>=2, but you have numpy 1.26.4 which is incompatible.
+nlopt 2.11.0 requires numpy<3,>=2, but you have numpy 1.26.4 which is incompatible.
+ocp-gordon 0.1.18 requires numpy<3,>=2, but you have numpy 1.26.4 which is incompatible.
+Successfully installed numpy-1.26.4 rdkit-2023.9.5
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: python -m pip install --upgrade pip

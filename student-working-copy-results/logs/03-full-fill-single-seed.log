@@ -1,0 +1,30 @@
+设备: cpu
+/workspace/student-working-copy-results/.venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:382: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+seed 0 预测完成
+回填格数(每性质): [12937 16971 21101 16532]
+abs          train base   21958 行
+abs          valid base   3133 行
+abs          test  base   6260 行
+abs          train filled 34895 行
+abs          valid filled 3133 行
+abs          test  filled 6260 行
+emi          train base   17924 行
+emi          valid base   2544 行
+emi          test  base   5098 行
+emi          train filled 34895 行
+emi          valid filled 2544 行
+emi          test  filled 5098 行
+plqy         train base   13794 行
+plqy         valid base   1990 行
+plqy         test  base   3993 行
+plqy         train filled 34895 行
+plqy         valid filled 1990 行
+plqy         test  filled 3993 行
+e_log        train base   18363 行
+e_log        valid base   2548 行
+e_log        test  base   5362 行
+e_log        train filled 34895 行
+e_log        valid filled 2548 行
+e_log        test  filled 5362 行
+完成 -> /workspace/student-working-copy-results/flame_data

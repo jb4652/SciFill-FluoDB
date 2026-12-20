@@ -1,0 +1,64 @@
+Failed to find the pandas get_adjustment() function to patch
+Failed to patch pandas - PandasTools will have limited functionality
+==========================================================================================
+训练 base/abs: train=/workspace/student-working-copy-results/smoke/flame_data/abs/train_base.csv
+create new model
+0it [00:00, ?it/s]771it [00:00, 353190.08it/s]
+  0%|          | 0/771 [00:00<?, ?it/s]100%|██████████| 771/771 [00:00<00:00, 1089191.10it/s]
+  0%|          | 0/771 [00:00<?, ?it/s] 33%|███▎      | 257/771 [00:00<00:00, 2553.13it/s] 67%|██████▋   | 513/771 [00:00<00:00, 2473.54it/s] 99%|█████████▊| 761/771 [00:00<00:00, 2351.80it/s]100%|██████████| 771/771 [00:00<00:00, 2377.64it/s]
+Fold 0
+0it [00:00, ?it/s]118it [00:00, 244047.27it/s]
+  0%|          | 0/118 [00:00<?, ?it/s]100%|██████████| 118/118 [00:00<00:00, 158123.92it/s]
+  0%|          | 0/118 [00:00<?, ?it/s]100%|██████████| 118/118 [00:00<00:00, 2027.77it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]
+  0%|          | 0/13 [00:00<?, ?it/s][A
+  8%|▊         | 1/13 [00:21<04:12, 21.00s/it][A
+ 15%|█▌        | 2/13 [00:43<04:01, 21.96s/it][A
+ 23%|██▎       | 3/13 [01:02<03:24, 20.45s/it][A
+ 31%|███       | 4/13 [01:18<02:49, 18.87s/it][A
+                                              [A  0%|          | 0/1 [01:18<?, ?it/s]
+Traceback (most recent call last):
+  File "/workspace/SciFill-FluoDB/student-working-copy/train_flame_filled.py", line 38, in <module>
+    flsf_train(model_path, train_csv, valid_csv, test_csv, args.epochs)
+  File "/workspace/student-working-copy-results/FLAME-main/FLAME/train/flsf/cross_validate.py", line 172, in flsf_train
+    cross_validate(args=TrainArgs().parse_args(train_args), train_func=run_training)
+  File "/workspace/student-working-copy-results/FLAME-main/FLAME/flsf/utils.py", line 435, in wrap
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/student-working-copy-results/FLAME-main/FLAME/train/flsf/cross_validate.py", line 92, in cross_validate
+    model_scores = train_func(args, data, logger)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/student-working-copy-results/FLAME-main/FLAME/train/flsf/run_training.py", line 215, in run_training
+    n_iter = train(
+             ^^^^^^
+  File "/workspace/student-working-copy-results/FLAME-main/FLAME/train/flsf/train.py", line 46, in train
+    for batch in tqdm(data_loader, total=len(data_loader), leave=False):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/student-working-copy-results/.venv/lib/python3.12/site-packages/tqdm/std.py", line 1187, in __iter__
+    for obj in iterable:
+               ^^^^^^^^
+  File "/workspace/student-working-copy-results/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 733, in __next__
+    data = self._next_data()
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/student-working-copy-results/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 789, in _next_data
+    data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/student-working-copy-results/.venv/lib/python3.12/site-packages/torch/utils/data/_utils/fetch.py", line 55, in fetch
+    return self.collate_fn(data)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/student-working-copy-results/FLAME-main/FLAME/dataprocess/flsf/data/data.py", line 606, in construct_molecule_batch
+    data.batch_graph()  # Forces computation and caching of the BatchMolGraph for the molecules
+    ^^^^^^^^^^^^^^^^^^
+  File "/workspace/student-working-copy-results/FLAME-main/FLAME/dataprocess/flsf/data/data.py", line 314, in batch_graph
+    self._batch_graph = [BatchMolGraph(
+                         ^^^^^^^^^^^^^^
+  File "/workspace/student-working-copy-results/FLAME-main/FLAME/dataprocess/flsf/features/featurization.py", line 255, in __init__
+    self.tags = list(map(make_tag,self.smiles_batch))#
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/student-working-copy-results/FLAME-main/FLAME/dataprocess/flsf/scaffold.py", line 802, in make_tag
+    scfp = np.array(list(map(m_func, patterns)))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/student-working-copy-results/FLAME-main/FLAME/dataprocess/flsf/scaffold.py", line 777, in is_match
+    return int(mol.HasSubstructMatch(patt))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

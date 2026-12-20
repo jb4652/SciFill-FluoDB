@@ -1,0 +1,151 @@
+WARNING: The directory '/home/agent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Collecting tqdm
+  Downloading tqdm-4.70.2-py3-none-any.whl.metadata (57 kB)
+Collecting typed-argument-parser
+  Downloading typed_argument_parser-1.12.0-py3-none-any.whl.metadata (33 kB)
+Collecting tensorboardX
+  Downloading tensorboardx-2.6.5-py3-none-any.whl.metadata (6.6 kB)
+Collecting ase
+  Downloading ase-3.30.0-py3-none-any.whl.metadata (4.4 kB)
+Collecting padelpy
+  Downloading padelpy-0.1.17-py3-none-any.whl.metadata (6.5 kB)
+Collecting pandas-flavor
+  Downloading pandas_flavor-0.8.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting einops
+  Downloading einops-0.8.2-py3-none-any.whl.metadata (13 kB)
+Collecting h5py
+  Downloading h5py-3.16.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Collecting gdown
+  Downloading gdown-7.0.0-py3-none-any.whl.metadata (11 kB)
+Collecting tables
+  Downloading tables-3.11.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.1 kB)
+Collecting hyperopt
+  Downloading hyperopt-0.3.0-py3-none-any.whl.metadata (9.5 kB)
+Collecting docstring-parser>=0.15 (from typed-argument-parser)
+  Downloading docstring_parser-0.18.0-py3-none-any.whl.metadata (3.5 kB)
+Requirement already satisfied: numpy in ./student-working-copy-results/.venv/lib/python3.12/site-packages (from tensorboardX) (1.26.4)
+Requirement already satisfied: packaging in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from tensorboardX) (26.3)
+Collecting protobuf>=3.20 (from tensorboardX)
+  Downloading protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl.metadata (587 bytes)
+Requirement already satisfied: scipy>=1.10 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from ase) (1.17.0)
+Requirement already satisfied: matplotlib>=3.7 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from ase) (3.10.8)
+Requirement already satisfied: pandas>=0.23 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from pandas-flavor) (2.2.3)
+Collecting xarray (from pandas-flavor)
+  Downloading xarray-2026.12.0-py3-none-any.whl.metadata (12 kB)
+Collecting beautifulsoup4 (from gdown)
+  Downloading beautifulsoup4-4.15.0-py3-none-any.whl.metadata (3.8 kB)
+Requirement already satisfied: filelock in ./student-working-copy-results/.venv/lib/python3.12/site-packages (from gdown) (4.6.1)
+Collecting requests[socks] (from gdown)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting urllib3 (from gdown)
+  Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+Collecting numexpr>=2.6.2 (from tables)
+  Downloading numexpr-2.14.2-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.0 kB)
+Collecting py-cpuinfo (from tables)
+  Downloading py_cpuinfo-9.0.0-py3-none-any.whl.metadata (794 bytes)
+Collecting blosc2>=2.3.0 (from tables)
+  Downloading blosc2-4.17.0-cp311-abi3-manylinux_2_28_x86_64.whl.metadata (8.6 kB)
+Collecting cloudpickle (from hyperopt)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Requirement already satisfied: networkx>=2.2 in ./student-working-copy-results/.venv/lib/python3.12/site-packages (from hyperopt) (3.7)
+Collecting ndindex (from blosc2>=2.3.0->tables)
+  Downloading ndindex-1.10.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.6 kB)
+Requirement already satisfied: msgpack in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from blosc2>=2.3.0->tables) (1.2.4)
+Requirement already satisfied: pydantic in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from blosc2>=2.3.0->tables) (2.13.4)
+Requirement already satisfied: httpx[http2] in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from blosc2>=2.3.0->tables) (0.28.1)
+Collecting rich (from blosc2>=2.3.0->tables)
+  Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+Requirement already satisfied: threadpoolctl in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from blosc2>=2.3.0->tables) (3.6.0)
+Requirement already satisfied: contourpy>=1.0.1 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from matplotlib>=3.7->ase) (1.3.3)
+Requirement already satisfied: cycler>=0.10 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from matplotlib>=3.7->ase) (0.12.1)
+Requirement already satisfied: fonttools>=4.22.0 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from matplotlib>=3.7->ase) (4.61.1)
+Requirement already satisfied: kiwisolver>=1.3.1 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from matplotlib>=3.7->ase) (1.4.9)
+Requirement already satisfied: pillow>=8 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from matplotlib>=3.7->ase) (13.0.0)
+Requirement already satisfied: pyparsing>=3 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from matplotlib>=3.7->ase) (3.3.2)
+Requirement already satisfied: python-dateutil>=2.7 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from matplotlib>=3.7->ase) (4.0.0)
+Requirement already satisfied: pytz>=2020.1 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from pandas>=0.23->pandas-flavor) (2026.6)
+Requirement already satisfied: tzdata>=2022.7 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from pandas>=0.23->pandas-flavor) (2026.6)
+Collecting soupsieve>=1.6.1 (from beautifulsoup4->gdown)
+  Downloading soupsieve-4.1.6-py3-none-any.whl.metadata (4.4 kB)
+Requirement already satisfied: typing-extensions>=4.0.0 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from beautifulsoup4->gdown) (4.16.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from requests[socks]->gdown) (3.5.2)
+Requirement already satisfied: idna<4,>=2.5 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from requests[socks]->gdown) (3.18)
+Requirement already satisfied: certifi>=2023.5.7 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from requests[socks]->gdown) (2026.10.19)
+Collecting PySocks!=1.5.7,>=1.5.6 (from requests[socks]->gdown)
+  Downloading PySocks-1.7.1-py3-none-any.whl.metadata (13 kB)
+Collecting numpy (from tensorboardX)
+  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting pandas>=0.23 (from pandas-flavor)
+  Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+Requirement already satisfied: anyio in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from httpx[http2]->blosc2>=2.3.0->tables) (4.14.2)
+Requirement already satisfied: httpcore==1.* in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from httpx[http2]->blosc2>=2.3.0->tables) (1.0.9)
+Collecting h2<5,>=3 (from httpx[http2]->blosc2>=2.3.0->tables)
+  Downloading h2-4.4.1-py3-none-any.whl.metadata (3.8 kB)
+Requirement already satisfied: h11>=0.16 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from httpcore==1.*->httpx[http2]->blosc2>=2.3.0->tables) (0.16.0)
+Requirement already satisfied: annotated-types>=0.6.0 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from pydantic->blosc2>=2.3.0->tables) (0.8.0)
+Requirement already satisfied: pydantic-core==2.46.4 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from pydantic->blosc2>=2.3.0->tables) (2.46.4)
+Requirement already satisfied: typing-inspection>=0.4.2 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from pydantic->blosc2>=2.3.0->tables) (0.4.3)
+Collecting markdown-it-py>=2.2.0 (from rich->blosc2>=2.3.0->tables)
+  Downloading markdown_it_py-4.4.0-py3-none-any.whl.metadata (8.1 kB)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from rich->blosc2>=2.3.0->tables) (2.21.0)
+Collecting hyperframe<7,>=6.1 (from h2<5,>=3->httpx[http2]->blosc2>=2.3.0->tables)
+  Downloading hyperframe-6.1.0-py3-none-any.whl.metadata (4.3 kB)
+Collecting hpack<5,>=4.2 (from h2<5,>=3->httpx[http2]->blosc2>=2.3.0->tables)
+  Downloading hpack-4.2.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich->blosc2>=2.3.0->tables)
+  Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Downloading tqdm-4.70.2-py3-none-any.whl (80 kB)
+Downloading typed_argument_parser-1.12.0-py3-none-any.whl (32 kB)
+Downloading tensorboardx-2.6.5-py3-none-any.whl (87 kB)
+Downloading ase-3.30.0-py3-none-any.whl (3.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 74.4 MB/s eta 0:00:00
+Downloading padelpy-0.1.17-py3-none-any.whl (20.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20.9/20.9 MB 82.3 MB/s eta 0:00:00
+Downloading pandas_flavor-0.8.1-py3-none-any.whl (8.5 kB)
+Downloading einops-0.8.2-py3-none-any.whl (65 kB)
+Downloading h5py-3.16.0-cp312-cp312-manylinux_2_28_x86_64.whl (5.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.4/5.4 MB 72.0 MB/s eta 0:00:00
+Downloading gdown-7.0.0-py3-none-any.whl (53 kB)
+Downloading tables-3.11.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (7.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.2/7.2 MB 81.3 MB/s eta 0:00:00
+Downloading hyperopt-0.3.0-py3-none-any.whl (973 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 973.5/973.5 kB 92.3 MB/s eta 0:00:00
+Downloading blosc2-4.17.0-cp311-abi3-manylinux_2_28_x86_64.whl (7.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.7/7.7 MB 83.1 MB/s eta 0:00:00
+Downloading docstring_parser-0.18.0-py3-none-any.whl (22 kB)
+Downloading numexpr-2.14.2-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (445 kB)
+Downloading protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl (360 kB)
+Downloading beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading py_cpuinfo-9.0.0-py3-none-any.whl (22 kB)
+Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+Downloading xarray-2026.12.0-py3-none-any.whl (1.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 66.4 MB/s eta 0:00:00
+Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 66.9 MB/s eta 0:00:00
+Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 72.1 MB/s eta 0:00:00
+Downloading PySocks-1.7.1-py3-none-any.whl (16 kB)
+Downloading soupsieve-4.1.6-py3-none-any.whl (66 kB)
+Downloading ndindex-1.10.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (546 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 546.9/546.9 kB 114.9 MB/s eta 0:00:00
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+Downloading h2-4.4.1-py3-none-any.whl (62 kB)
+Downloading markdown_it_py-4.4.0-py3-none-any.whl (100 kB)
+Downloading hpack-4.2.0-py3-none-any.whl (34 kB)
+Downloading hyperframe-6.1.0-py3-none-any.whl (13 kB)
+Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Installing collected packages: py-cpuinfo, urllib3, tqdm, soupsieve, PySocks, protobuf, padelpy, numpy, ndindex, mdurl, hyperframe, hpack, einops, docstring-parser, cloudpickle, typed-argument-parser, tensorboardX, requests, pandas, numexpr, markdown-it-py, h5py, h2, beautifulsoup4, xarray, rich, hyperopt, pandas-flavor, gdown, blosc2, ase, tables
+  Attempting uninstall: numpy
+    Found existing installation: numpy 1.26.4
+    Uninstalling numpy-1.26.4:
+      Successfully uninstalled numpy-1.26.4
+  Attempting uninstall: pandas
+    Found existing installation: pandas 2.2.3
+    Not uninstalling pandas at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages, outside environment /workspace/student-working-copy-results/.venv
+    Can't uninstall 'pandas'. No files were found to uninstall.
+Successfully installed PySocks-1.7.1 ase-3.30.0 beautifulsoup4-4.15.0 blosc2-4.17.0 cloudpickle-3.1.3 docstring-parser-0.18.0 einops-0.8.2 gdown-7.0.0 h2-4.4.1 h5py-3.16.0 hpack-4.2.0 hyperframe-6.1.0 hyperopt-0.3.0 markdown-it-py-4.4.0 mdurl-0.1.2 ndindex-1.10.1 numexpr-2.14.2 numpy-2.5.5 padelpy-0.1.17 pandas-3.1.2 pandas-flavor-0.8.1 protobuf-7.37.1 py-cpuinfo-9.0.0 requests-2.34.2 rich-15.0.0 soupsieve-4.1.6 tables-3.11.1 tensorboardX-2.6.5 tqdm-4.70.2 typed-argument-parser-1.12.0 urllib3-2.8.1 xarray-2026.12.0
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: python -m pip install --upgrade pip

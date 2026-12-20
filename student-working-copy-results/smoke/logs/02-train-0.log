@@ -1,0 +1,20 @@
+设备: cpu
+图规模: 染料 1713, 溶剂 51, 行 1800
+/workspace/student-working-copy-results/.venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:382: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+参数量: 1.686 M
+epoch 1 损失 1.0513 评估nRMSE 1.0864
+epoch 2 损失 1.0930 评估nRMSE 1.0330
+================================================================================================
+掩码恢复评估 (eval 掩码 = train 观测值的 13%, 模型从未见过)
+性质                n | RMSE(补全)                 RMSE(kNN基线)              RMSE(均值基线)              
+abs(nm)         154 | 95.1168 (MAE 71.0409, R2 0.144) 70.8448                  103.1413                
+emi(nm)         122 | 90.9312 (MAE 70.6747, R2 0.055) 78.7727                  93.7360                 
+plqy             94 | 0.3436 (MAE 0.2847, R2 -0.078) 0.3481                   0.3314                  
+e(log10)        137 | 1.3916 (MAE 0.8519, R2 -0.305) 1.1718                   1.2210                  
+------------------------------------------------------------------------------------------------
+go/no-go: 补全优于 kNN 基线的性质 1/4 -> 建议先调优再决定
+================================================================================================
+模型: /workspace/student-working-copy-results/smoke/models/impute_s0.pt
+指标: /workspace/student-working-copy-results/smoke/models/metrics_s0.json
+预测: /workspace/student-working-copy-results/smoke/models/preds_s0.npz

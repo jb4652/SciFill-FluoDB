@@ -1,0 +1,19 @@
+Failed to find the pandas get_adjustment() function to patch
+Failed to patch pandas - PandasTools will have limited functionality
+/workspace/student-working-copy-results/FLAME-main/FLAME/train/chemprop/make_predictions.py:155: SyntaxWarning: invalid escape sequence '\ '
+  :param models: A list or generator object of :class:`~chemprop.models.MoleculeModel`\ s.
+/workspace/student-working-copy-results/FLAME-main/FLAME/dataprocess/schnet/output_modules.py:559: SyntaxWarning: invalid escape sequence '\s'
+  .. math:: ESE = \sum_i^N | R_{i0} |^2 q(R)
+/workspace/student-working-copy-results/FLAME-main/FLAME/schnetpack/nn/acsf.py:139: SyntaxWarning: invalid escape sequence '\z'
+  :math:`2^{(1-\zeta)} (1 + \lambda \cos( {\\theta}_{ijk} ) )^\zeta`
+/workspace/student-working-copy-results/FLAME-main/FLAME/schnetpack/utils/script_utils/output_modules.py:559: SyntaxWarning: invalid escape sequence '\s'
+  .. math:: ESE = \sum_i^N | R_{i0} |^2 q(R)
+/workspace/student-working-copy-results/FLAME-main/FLAME/schnetpack/md/utils/md_units.py:100: SyntaxWarning: invalid escape sequence '\W'
+  parts = re.split("(\W)", unit.lower())
+/workspace/student-working-copy-results/FLAME-main/FLAME/schnetpack/md/integrators.py:59: SyntaxWarning: invalid escape sequence '\d'
+  p = p + \frac{1}{2} F \delta t
+/workspace/student-working-copy-results/FLAME-main/FLAME/schnetpack/md/integrators.py:97: SyntaxWarning: invalid escape sequence '\d'
+  q = q + \frac{p}{m} \delta t
+mkdir -p failed for path /home/agent/.config/matplotlib: [Errno 30] Read-only file system: '/home/agent/.config/matplotlib'
+Matplotlib created a temporary cache directory at /tmp/matplotlib-rwxvyd8x because there was an issue with the default path (/home/agent/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+FLSF import ready

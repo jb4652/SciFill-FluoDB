@@ -1,0 +1,11 @@
+各性质 std 阈值(q=[0.25, 0.15, 0.5, 0.5]): ['24.6723', '17.1250', '0.0725', '0.4028']
+abs 回填 88 / 缺失 489 (18.0%)
+emi 回填 44 / 缺失 646 (6.8%)
+plqy 回填 232 / 缺失 789 (29.4%)
+e_log 回填 408 / 缺失 573 (71.2%)
+abs train_filled.csv 共 2401 行(观测 x3 + 回填)
+emi train_filled.csv 共 1886 行(观测 x3 + 回填)
+plqy train_filled.csv 共 1645 行(观测 x3 + 回填)
+e_log train_filled.csv 共 2469 行(观测 x3 + 回填)
+完成
+重训前先执行: rm -rf ~/AC/flame_model/filled ~/AC/flame_preds/filled

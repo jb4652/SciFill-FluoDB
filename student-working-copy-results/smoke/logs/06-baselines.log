@@ -1,0 +1,52 @@
+每性质回填率: ['18.0%', '6.8%', '29.4%', '71.2%']
+特征矩阵: (1800, 1444)
+PCA 降维后特征: (1800, 128)
+knn/abs 开始计算...
+knn/abs 回填 88 / 缺失 489 (18.0%)
+knn/abs 掩码考试: n=154 RMSE 78.8201
+knn/emi 开始计算...
+knn/emi 回填 44 / 缺失 646 (6.8%)
+knn/emi 掩码考试: n=122 RMSE 73.0807
+knn/plqy 开始计算...
+knn/plqy 回填 232 / 缺失 789 (29.4%)
+knn/plqy 掩码考试: n=94 RMSE 0.3171
+knn/e_log 开始计算...
+knn/e_log 回填 408 / 缺失 573 (71.2%)
+knn/e_log 掩码考试: n=137 RMSE 1.1333
+knn/abs train_knn.csv 共 2401 行
+knn/emi train_knn.csv 共 1886 行
+knn/plqy train_knn.csv 共 1645 行
+knn/e_log train_knn.csv 共 2469 行
+mice/abs 开始计算...
+mice/abs 回填 88 / 缺失 489 (18.0%)
+mice/abs 掩码考试: n=154 RMSE 74.1079
+mice/emi 开始计算...
+mice/emi 回填 44 / 缺失 646 (6.8%)
+mice/emi 掩码考试: n=122 RMSE 63.5596
+mice/plqy 开始计算...
+mice/plqy 回填 232 / 缺失 789 (29.4%)
+mice/plqy 掩码考试: n=94 RMSE 0.3219
+mice/e_log 开始计算...
+mice/e_log 回填 408 / 缺失 573 (71.2%)
+mice/e_log 掩码考试: n=137 RMSE 1.1137
+mice/abs train_mice.csv 共 2401 行
+mice/emi train_mice.csv 共 1886 行
+mice/plqy train_mice.csv 共 1645 行
+mice/e_log train_mice.csv 共 2469 行
+mf/abs 开始计算...
+mf/abs 回填 88 / 缺失 489 (18.0%)
+mf/abs 掩码考试: n=154 RMSE 75.3403
+mf/emi 开始计算...
+mf/emi 回填 44 / 缺失 646 (6.8%)
+mf/emi 掩码考试: n=122 RMSE 74.6773
+mf/plqy 开始计算...
+mf/plqy 回填 232 / 缺失 789 (29.4%)
+mf/plqy 掩码考试: n=94 RMSE 0.3108
+mf/e_log 开始计算...
+mf/e_log 回填 408 / 缺失 573 (71.2%)
+mf/e_log 掩码考试: n=137 RMSE 1.1091
+mf/abs train_mf.csv 共 2401 行
+mf/emi train_mf.csv 共 1886 行
+mf/plqy train_mf.csv 共 1645 行
+mf/e_log train_mf.csv 共 2469 行
+完成

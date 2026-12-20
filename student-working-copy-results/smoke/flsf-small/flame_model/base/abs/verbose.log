@@ -1,0 +1,1263 @@
+Command line
+python train_flame_filled.py --epochs 1 --cpu-smoke
+Args
+{'activation': 'ReLU',
+ 'adjacency': False,
+ 'adjacency_path': None,
+ 'aggregation': 'mean',
+ 'aggregation_norm': 100,
+ 'atom_attention': True,
+ 'atom_descriptor_scaling': True,
+ 'atom_descriptors': None,
+ 'atom_descriptors_path': None,
+ 'atom_descriptors_size': 0,
+ 'atom_features_size': 0,
+ 'atom_messages': False,
+ 'batch_size': 50,
+ 'bias': False,
+ 'bond_attention': False,
+ 'bond_fast_attention': True,
+ 'bond_feature_scaling': True,
+ 'bond_features_path': None,
+ 'bond_features_size': 0,
+ 'cache_cutoff': 10000,
+ 'checkpoint_dir': None,
+ 'checkpoint_path': None,
+ 'checkpoint_paths': None,
+ 'class_balance': False,
+ 'config_path': None,
+ 'coulomb': False,
+ 'coulomb_path': None,
+ 'crossval_index_dir': None,
+ 'crossval_index_file': None,
+ 'crossval_index_sets': None,
+ 'cuda': False,
+ 'data_path': '/workspace/student-working-copy-results/smoke/flsf-small/flame_data/abs/train_base.csv',
+ 'dataset_type': 'regression',
+ 'depth': 2,
+ 'device': device(type='cpu'),
+ 'distance': False,
+ 'distance_path': None,
+ 'dropout': 0.1,
+ 'ensemble_size': 1,
+ 'epochs': 1,
+ 'extra_metrics': [],
+ 'f_scale': 0.45,
+ 'features_generator': None,
+ 'features_only': False,
+ 'features_path': None,
+ 'features_scaling': False,
+ 'features_size': None,
+ 'ffn_hidden_size': 128,
+ 'ffn_num_layers': 2,
+ 'final_lr': 0.0001,
+ 'folds_file': None,
+ 'gpu': None,
+ 'grad_clip': None,
+ 'gru_layers': 2,
+ 'hidden_size': 128,
+ 'ignore_columns': None,
+ 'init_lr': 0.0001,
+ 'log_frequency': 10,
+ 'max_data_size': None,
+ 'max_lr': 0.001,
+ 'metric': 'mae',
+ 'metrics': ['mae'],
+ 'minimize_score': True,
+ 'mpn_shared': False,
+ 'multiclass_num_classes': 3,
+ 'no_atom_descriptor_scaling': False,
+ 'no_bond_features_scaling': False,
+ 'no_cache_mol': False,
+ 'no_cuda': True,
+ 'no_features_scaling': True,
+ 'normalize_matrices': True,
+ 'num_folds': 1,
+ 'num_heads': 6,
+ 'num_lrs': 1,
+ 'num_tasks': 1,
+ 'num_workers': 0,
+ 'number_of_molecules': 2,
+ 'overwrite_default_atom_features': False,
+ 'overwrite_default_bond_features': False,
+ 'pytorch_seed': 0,
+ 'quiet': True,
+ 'save_dir': '/workspace/student-working-copy-results/smoke/flsf-small/flame_model/base/abs',
+ 'save_preds': False,
+ 'save_smiles_splits': False,
+ 'seed': 0,
+ 'separate_test_adjacency_path': None,
+ 'separate_test_atom_descriptors_path': None,
+ 'separate_test_bond_features_path': None,
+ 'separate_test_coulomb_path': None,
+ 'separate_test_distance_path': None,
+ 'separate_test_features_path': None,
+ 'separate_test_path': None,
+ 'separate_val_adjacency_path': None,
+ 'separate_val_atom_descriptors_path': None,
+ 'separate_val_bond_features_path': None,
+ 'separate_val_coulomb_path': None,
+ 'separate_val_distance_path': None,
+ 'separate_val_features_path': None,
+ 'separate_val_path': '/workspace/student-working-copy-results/smoke/flsf-small/flame_data/abs/valid_base.csv',
+ 'show_individual_scores': False,
+ 'smiles_columns': ['smiles', 'solvent'],
+ 'split_sizes': (0.8, 0.1, 0.1),
+ 'split_type': 'random',
+ 'sumstyle': False,
+ 'target_columns': None,
+ 'task_names': ['abs'],
+ 'test': False,
+ 'test_fold_index': None,
+ 'train_data_size': None,
+ 'undirected': False,
+ 'use_input_features': False,
+ 'val_fold_index': None,
+ 'warmup_epochs': 0.0}
+Loading data
+Number of tasks = 1
+Fold 0
+Splitting data with seed 0
+Total size = 771 | train size = 616 | val size = 118 | test size = 155
+Fitting scaler
+Building model 0
+MoleculeModel(
+  (encoder): MPN(
+    (act_func): ReLU()
+    (gru): GRU(728, 128, num_layers=2, batch_first=True)
+    (drop): Dropout(p=0.1, inplace=False)
+    (encoder): ModuleList(
+      (0-1): 2 x MPNEncoder(
+        (dropout_layer): Dropout(p=0.1, inplace=False)
+        (act_func): ReLU()
+        (W_i): Linear(in_features=147, out_features=128, bias=False)
+        (W_h): Linear(in_features=128, out_features=128, bias=False)
+        (W_o): Linear(in_features=261, out_features=128, bias=True)
+      )
+    )
+  )
+  (ffn): Sequential(
+    (0): Dropout(p=0.1, inplace=False)
+    (1): Linear(in_features=256, out_features=128, bias=True)
+    (2): ReLU()
+    (3): Dropout(p=0.1, inplace=False)
+    (4): Linear(in_features=128, out_features=1, bias=True)
+  )
+)
+Number of parameters = 599,041
+Epoch 0
+Loss = 9.8249e-01, Par_Norm = 46.0606, Grad_Norm = 1.3631, lr_0 = 1.2115e-04
+Validation mae = 79.213603
+Model 0 best validation mae = 79.213603 on epoch 0
+Model 0 test mae = 80.508721
+Ensemble test mae = 80.508721
+1-fold cross validation
+	Seed 0 ==> test mae = 80.508721
+Overall test mae = 80.508721 +/- 0.000000
+Elapsed time = 0:00:09
+Command line
+python train_flame_filled.py --epochs 1 --cpu-smoke
+Args
+{'activation': 'ReLU',
+ 'adjacency': False,
+ 'adjacency_path': None,
+ 'aggregation': 'mean',
+ 'aggregation_norm': 100,
+ 'atom_attention': True,
+ 'atom_descriptor_scaling': True,
+ 'atom_descriptors': None,
+ 'atom_descriptors_path': None,
+ 'atom_descriptors_size': 0,
+ 'atom_features_size': 0,
+ 'atom_messages': False,
+ 'batch_size': 50,
+ 'bias': False,
+ 'bond_attention': False,
+ 'bond_fast_attention': True,
+ 'bond_feature_scaling': True,
+ 'bond_features_path': None,
+ 'bond_features_size': 0,
+ 'cache_cutoff': 10000,
+ 'checkpoint_dir': None,
+ 'checkpoint_path': None,
+ 'checkpoint_paths': None,
+ 'class_balance': False,
+ 'config_path': None,
+ 'coulomb': False,
+ 'coulomb_path': None,
+ 'crossval_index_dir': None,
+ 'crossval_index_file': None,
+ 'crossval_index_sets': None,
+ 'cuda': False,
+ 'data_path': '/workspace/student-working-copy-results/smoke/flsf-small/flame_data/emi/train_base.csv',
+ 'dataset_type': 'regression',
+ 'depth': 2,
+ 'device': device(type='cpu'),
+ 'distance': False,
+ 'distance_path': None,
+ 'dropout': 0.1,
+ 'ensemble_size': 1,
+ 'epochs': 1,
+ 'extra_metrics': [],
+ 'f_scale': 0.45,
+ 'features_generator': None,
+ 'features_only': False,
+ 'features_path': None,
+ 'features_scaling': False,
+ 'features_size': None,
+ 'ffn_hidden_size': 128,
+ 'ffn_num_layers': 2,
+ 'final_lr': 0.0001,
+ 'folds_file': None,
+ 'gpu': None,
+ 'grad_clip': None,
+ 'gru_layers': 2,
+ 'hidden_size': 128,
+ 'ignore_columns': None,
+ 'init_lr': 0.0001,
+ 'log_frequency': 10,
+ 'max_data_size': None,
+ 'max_lr': 0.001,
+ 'metric': 'mae',
+ 'metrics': ['mae'],
+ 'minimize_score': True,
+ 'mpn_shared': False,
+ 'multiclass_num_classes': 3,
+ 'no_atom_descriptor_scaling': False,
+ 'no_bond_features_scaling': False,
+ 'no_cache_mol': False,
+ 'no_cuda': True,
+ 'no_features_scaling': True,
+ 'normalize_matrices': True,
+ 'num_folds': 1,
+ 'num_heads': 6,
+ 'num_lrs': 1,
+ 'num_tasks': 1,
+ 'num_workers': 0,
+ 'number_of_molecules': 2,
+ 'overwrite_default_atom_features': False,
+ 'overwrite_default_bond_features': False,
+ 'pytorch_seed': 0,
+ 'quiet': True,
+ 'save_dir': '/workspace/student-working-copy-results/smoke/flsf-small/flame_model/base/emi',
+ 'save_preds': False,
+ 'save_smiles_splits': False,
+ 'seed': 0,
+ 'separate_test_adjacency_path': None,
+ 'separate_test_atom_descriptors_path': None,
+ 'separate_test_bond_features_path': None,
+ 'separate_test_coulomb_path': None,
+ 'separate_test_distance_path': None,
+ 'separate_test_features_path': None,
+ 'separate_test_path': None,
+ 'separate_val_adjacency_path': None,
+ 'separate_val_atom_descriptors_path': None,
+ 'separate_val_bond_features_path': None,
+ 'separate_val_coulomb_path': None,
+ 'separate_val_distance_path': None,
+ 'separate_val_features_path': None,
+ 'separate_val_path': '/workspace/student-working-copy-results/smoke/flsf-small/flame_data/emi/valid_base.csv',
+ 'show_individual_scores': False,
+ 'smiles_columns': ['smiles', 'solvent'],
+ 'split_sizes': (0.8, 0.1, 0.1),
+ 'split_type': 'random',
+ 'sumstyle': False,
+ 'target_columns': None,
+ 'task_names': ['emi'],
+ 'test': False,
+ 'test_fold_index': None,
+ 'train_data_size': None,
+ 'undirected': False,
+ 'use_input_features': False,
+ 'val_fold_index': None,
+ 'warmup_epochs': 0.0}
+Loading data
+Number of tasks = 1
+Fold 0
+Splitting data with seed 0
+Total size = 614 | train size = 491 | val size = 82 | test size = 123
+Fitting scaler
+Building model 0
+MoleculeModel(
+  (encoder): MPN(
+    (act_func): ReLU()
+    (gru): GRU(728, 128, num_layers=2, batch_first=True)
+    (drop): Dropout(p=0.1, inplace=False)
+    (encoder): ModuleList(
+      (0-1): 2 x MPNEncoder(
+        (dropout_layer): Dropout(p=0.1, inplace=False)
+        (act_func): ReLU()
+        (W_i): Linear(in_features=147, out_features=128, bias=False)
+        (W_h): Linear(in_features=128, out_features=128, bias=False)
+        (W_o): Linear(in_features=261, out_features=128, bias=True)
+      )
+    )
+  )
+  (ffn): Sequential(
+    (0): Dropout(p=0.1, inplace=False)
+    (1): Linear(in_features=256, out_features=128, bias=True)
+    (2): ReLU()
+    (3): Dropout(p=0.1, inplace=False)
+    (4): Linear(in_features=128, out_features=1, bias=True)
+  )
+)
+Number of parameters = 599,041
+Epoch 0
+Validation mae = 79.781352
+Model 0 best validation mae = 79.781352 on epoch 0
+Model 0 test mae = 66.765035
+Ensemble test mae = 66.765035
+1-fold cross validation
+	Seed 0 ==> test mae = 66.765035
+Overall test mae = 66.765035 +/- 0.000000
+Elapsed time = 0:00:05
+Command line
+python train_flame_filled.py --epochs 1 --cpu-smoke
+Args
+{'activation': 'ReLU',
+ 'adjacency': False,
+ 'adjacency_path': None,
+ 'aggregation': 'mean',
+ 'aggregation_norm': 100,
+ 'atom_attention': True,
+ 'atom_descriptor_scaling': True,
+ 'atom_descriptors': None,
+ 'atom_descriptors_path': None,
+ 'atom_descriptors_size': 0,
+ 'atom_features_size': 0,
+ 'atom_messages': False,
+ 'batch_size': 50,
+ 'bias': False,
+ 'bond_attention': False,
+ 'bond_fast_attention': True,
+ 'bond_feature_scaling': True,
+ 'bond_features_path': None,
+ 'bond_features_size': 0,
+ 'cache_cutoff': 10000,
+ 'checkpoint_dir': None,
+ 'checkpoint_path': None,
+ 'checkpoint_paths': None,
+ 'class_balance': False,
+ 'config_path': None,
+ 'coulomb': False,
+ 'coulomb_path': None,
+ 'crossval_index_dir': None,
+ 'crossval_index_file': None,
+ 'crossval_index_sets': None,
+ 'cuda': False,
+ 'data_path': '/workspace/student-working-copy-results/smoke/flsf-small/flame_data/plqy/train_base.csv',
+ 'dataset_type': 'regression',
+ 'depth': 2,
+ 'device': device(type='cpu'),
+ 'distance': False,
+ 'distance_path': None,
+ 'dropout': 0.1,
+ 'ensemble_size': 1,
+ 'epochs': 1,
+ 'extra_metrics': [],
+ 'f_scale': 0.45,
+ 'features_generator': None,
+ 'features_only': False,
+ 'features_path': None,
+ 'features_scaling': False,
+ 'features_size': None,
+ 'ffn_hidden_size': 128,
+ 'ffn_num_layers': 2,
+ 'final_lr': 0.0001,
+ 'folds_file': None,
+ 'gpu': None,
+ 'grad_clip': None,
+ 'gru_layers': 2,
+ 'hidden_size': 128,
+ 'ignore_columns': None,
+ 'init_lr': 0.0001,
+ 'log_frequency': 10,
+ 'max_data_size': None,
+ 'max_lr': 0.001,
+ 'metric': 'mae',
+ 'metrics': ['mae'],
+ 'minimize_score': True,
+ 'mpn_shared': False,
+ 'multiclass_num_classes': 3,
+ 'no_atom_descriptor_scaling': False,
+ 'no_bond_features_scaling': False,
+ 'no_cache_mol': False,
+ 'no_cuda': True,
+ 'no_features_scaling': True,
+ 'normalize_matrices': True,
+ 'num_folds': 1,
+ 'num_heads': 6,
+ 'num_lrs': 1,
+ 'num_tasks': 1,
+ 'num_workers': 0,
+ 'number_of_molecules': 2,
+ 'overwrite_default_atom_features': False,
+ 'overwrite_default_bond_features': False,
+ 'pytorch_seed': 0,
+ 'quiet': True,
+ 'save_dir': '/workspace/student-working-copy-results/smoke/flsf-small/flame_model/base/plqy',
+ 'save_preds': False,
+ 'save_smiles_splits': False,
+ 'seed': 0,
+ 'separate_test_adjacency_path': None,
+ 'separate_test_atom_descriptors_path': None,
+ 'separate_test_bond_features_path': None,
+ 'separate_test_coulomb_path': None,
+ 'separate_test_distance_path': None,
+ 'separate_test_features_path': None,
+ 'separate_test_path': None,
+ 'separate_val_adjacency_path': None,
+ 'separate_val_atom_descriptors_path': None,
+ 'separate_val_bond_features_path': None,
+ 'separate_val_coulomb_path': None,
+ 'separate_val_distance_path': None,
+ 'separate_val_features_path': None,
+ 'separate_val_path': '/workspace/student-working-copy-results/smoke/flsf-small/flame_data/plqy/valid_base.csv',
+ 'show_individual_scores': False,
+ 'smiles_columns': ['smiles', 'solvent'],
+ 'split_sizes': (0.8, 0.1, 0.1),
+ 'split_type': 'random',
+ 'sumstyle': False,
+ 'target_columns': None,
+ 'task_names': ['plqy'],
+ 'test': False,
+ 'test_fold_index': None,
+ 'train_data_size': None,
+ 'undirected': False,
+ 'use_input_features': False,
+ 'val_fold_index': None,
+ 'warmup_epochs': 0.0}
+Loading data
+Number of tasks = 1
+Fold 0
+Splitting data with seed 0
+Total size = 471 | train size = 376 | val size = 68 | test size = 95
+Fitting scaler
+Building model 0
+MoleculeModel(
+  (encoder): MPN(
+    (act_func): ReLU()
+    (gru): GRU(728, 128, num_layers=2, batch_first=True)
+    (drop): Dropout(p=0.1, inplace=False)
+    (encoder): ModuleList(
+      (0-1): 2 x MPNEncoder(
+        (dropout_layer): Dropout(p=0.1, inplace=False)
+        (act_func): ReLU()
+        (W_i): Linear(in_features=147, out_features=128, bias=False)
+        (W_h): Linear(in_features=128, out_features=128, bias=False)
+        (W_o): Linear(in_features=261, out_features=128, bias=True)
+      )
+    )
+  )
+  (ffn): Sequential(
+    (0): Dropout(p=0.1, inplace=False)
+    (1): Linear(in_features=256, out_features=128, bias=True)
+    (2): ReLU()
+    (3): Dropout(p=0.1, inplace=False)
+    (4): Linear(in_features=128, out_features=1, bias=True)
+  )
+)
+Number of parameters = 599,041
+Epoch 0
+Validation mae = 0.286124
+Model 0 best validation mae = 0.286124 on epoch 0
+Model 0 test mae = 0.254959
+Ensemble test mae = 0.254959
+1-fold cross validation
+	Seed 0 ==> test mae = 0.254959
+Overall test mae = 0.254959 +/- 0.000000
+Elapsed time = 0:00:04
+Command line
+python train_flame_filled.py --epochs 1 --cpu-smoke
+Args
+{'activation': 'ReLU',
+ 'adjacency': False,
+ 'adjacency_path': None,
+ 'aggregation': 'mean',
+ 'aggregation_norm': 100,
+ 'atom_attention': True,
+ 'atom_descriptor_scaling': True,
+ 'atom_descriptors': None,
+ 'atom_descriptors_path': None,
+ 'atom_descriptors_size': 0,
+ 'atom_features_size': 0,
+ 'atom_messages': False,
+ 'batch_size': 50,
+ 'bias': False,
+ 'bond_attention': False,
+ 'bond_fast_attention': True,
+ 'bond_feature_scaling': True,
+ 'bond_features_path': None,
+ 'bond_features_size': 0,
+ 'cache_cutoff': 10000,
+ 'checkpoint_dir': None,
+ 'checkpoint_path': None,
+ 'checkpoint_paths': None,
+ 'class_balance': False,
+ 'config_path': None,
+ 'coulomb': False,
+ 'coulomb_path': None,
+ 'crossval_index_dir': None,
+ 'crossval_index_file': None,
+ 'crossval_index_sets': None,
+ 'cuda': False,
+ 'data_path': '/workspace/student-working-copy-results/smoke/flsf-small/flame_data/e_log/train_base.csv',
+ 'dataset_type': 'regression',
+ 'depth': 2,
+ 'device': device(type='cpu'),
+ 'distance': False,
+ 'distance_path': None,
+ 'dropout': 0.1,
+ 'ensemble_size': 1,
+ 'epochs': 1,
+ 'extra_metrics': [],
+ 'f_scale': 0.45,
+ 'features_generator': None,
+ 'features_only': False,
+ 'features_path': None,
+ 'features_scaling': False,
+ 'features_size': None,
+ 'ffn_hidden_size': 128,
+ 'ffn_num_layers': 2,
+ 'final_lr': 0.0001,
+ 'folds_file': None,
+ 'gpu': None,
+ 'grad_clip': None,
+ 'gru_layers': 2,
+ 'hidden_size': 128,
+ 'ignore_columns': None,
+ 'init_lr': 0.0001,
+ 'log_frequency': 10,
+ 'max_data_size': None,
+ 'max_lr': 0.001,
+ 'metric': 'mae',
+ 'metrics': ['mae'],
+ 'minimize_score': True,
+ 'mpn_shared': False,
+ 'multiclass_num_classes': 3,
+ 'no_atom_descriptor_scaling': False,
+ 'no_bond_features_scaling': False,
+ 'no_cache_mol': False,
+ 'no_cuda': True,
+ 'no_features_scaling': True,
+ 'normalize_matrices': True,
+ 'num_folds': 1,
+ 'num_heads': 6,
+ 'num_lrs': 1,
+ 'num_tasks': 1,
+ 'num_workers': 0,
+ 'number_of_molecules': 2,
+ 'overwrite_default_atom_features': False,
+ 'overwrite_default_bond_features': False,
+ 'pytorch_seed': 0,
+ 'quiet': True,
+ 'save_dir': '/workspace/student-working-copy-results/smoke/flsf-small/flame_model/base/e_log',
+ 'save_preds': False,
+ 'save_smiles_splits': False,
+ 'seed': 0,
+ 'separate_test_adjacency_path': None,
+ 'separate_test_atom_descriptors_path': None,
+ 'separate_test_bond_features_path': None,
+ 'separate_test_coulomb_path': None,
+ 'separate_test_distance_path': None,
+ 'separate_test_features_path': None,
+ 'separate_test_path': None,
+ 'separate_val_adjacency_path': None,
+ 'separate_val_atom_descriptors_path': None,
+ 'separate_val_bond_features_path': None,
+ 'separate_val_coulomb_path': None,
+ 'separate_val_distance_path': None,
+ 'separate_val_features_path': None,
+ 'separate_val_path': '/workspace/student-working-copy-results/smoke/flsf-small/flame_data/e_log/valid_base.csv',
+ 'show_individual_scores': False,
+ 'smiles_columns': ['smiles', 'solvent'],
+ 'split_sizes': (0.8, 0.1, 0.1),
+ 'split_type': 'random',
+ 'sumstyle': False,
+ 'target_columns': None,
+ 'task_names': ['e_log'],
+ 'test': False,
+ 'test_fold_index': None,
+ 'train_data_size': None,
+ 'undirected': False,
+ 'use_input_features': False,
+ 'val_fold_index': None,
+ 'warmup_epochs': 0.0}
+Loading data
+Number of tasks = 1
+Fold 0
+Splitting data with seed 0
+Total size = 687 | train size = 549 | val size = 84 | test size = 138
+Fitting scaler
+Building model 0
+MoleculeModel(
+  (encoder): MPN(
+    (act_func): ReLU()
+    (gru): GRU(728, 128, num_layers=2, batch_first=True)
+    (drop): Dropout(p=0.1, inplace=False)
+    (encoder): ModuleList(
+      (0-1): 2 x MPNEncoder(
+        (dropout_layer): Dropout(p=0.1, inplace=False)
+        (act_func): ReLU()
+        (W_i): Linear(in_features=147, out_features=128, bias=False)
+        (W_h): Linear(in_features=128, out_features=128, bias=False)
+        (W_o): Linear(in_features=261, out_features=128, bias=True)
+      )
+    )
+  )
+  (ffn): Sequential(
+    (0): Dropout(p=0.1, inplace=False)
+    (1): Linear(in_features=256, out_features=128, bias=True)
+    (2): ReLU()
+    (3): Dropout(p=0.1, inplace=False)
+    (4): Linear(in_features=128, out_features=1, bias=True)
+  )
+)
+Number of parameters = 599,041
+Epoch 0
+Loss = 1.0051e+00, Par_Norm = 46.0528, Grad_Norm = 2.0157, lr_0 = 1.0000e-04
+Loss = 1.1304e+00, Par_Norm = 46.0530, Grad_Norm = 1.6889, lr_0 = 1.0000e-04
+Validation mae = 0.835289
+Model 0 best validation mae = 0.835289 on epoch 0
+Model 0 test mae = 1.021802
+Ensemble test mae = 1.021802
+1-fold cross validation
+	Seed 0 ==> test mae = 1.021802
+Overall test mae = 1.021802 +/- 0.000000
+Elapsed time = 0:00:06
+Command line
+python train_flame_filled.py --epochs 1 --cpu-smoke
+Args
+{'activation': 'ReLU',
+ 'adjacency': False,
+ 'adjacency_path': None,
+ 'aggregation': 'mean',
+ 'aggregation_norm': 100,
+ 'atom_attention': True,
+ 'atom_descriptor_scaling': True,
+ 'atom_descriptors': None,
+ 'atom_descriptors_path': None,
+ 'atom_descriptors_size': 0,
+ 'atom_features_size': 0,
+ 'atom_messages': False,
+ 'batch_size': 50,
+ 'bias': False,
+ 'bond_attention': False,
+ 'bond_fast_attention': True,
+ 'bond_feature_scaling': True,
+ 'bond_features_path': None,
+ 'bond_features_size': 0,
+ 'cache_cutoff': 10000,
+ 'checkpoint_dir': None,
+ 'checkpoint_path': None,
+ 'checkpoint_paths': None,
+ 'class_balance': False,
+ 'config_path': None,
+ 'coulomb': False,
+ 'coulomb_path': None,
+ 'crossval_index_dir': None,
+ 'crossval_index_file': None,
+ 'crossval_index_sets': None,
+ 'cuda': False,
+ 'data_path': '/workspace/student-working-copy-results/smoke/flsf-small/flame_data/abs/train_filled.csv',
+ 'dataset_type': 'regression',
+ 'depth': 2,
+ 'device': device(type='cpu'),
+ 'distance': False,
+ 'distance_path': None,
+ 'dropout': 0.1,
+ 'ensemble_size': 1,
+ 'epochs': 1,
+ 'extra_metrics': [],
+ 'f_scale': 0.45,
+ 'features_generator': None,
+ 'features_only': False,
+ 'features_path': None,
+ 'features_scaling': False,
+ 'features_size': None,
+ 'ffn_hidden_size': 128,
+ 'ffn_num_layers': 2,
+ 'final_lr': 0.0001,
+ 'folds_file': None,
+ 'gpu': None,
+ 'grad_clip': None,
+ 'gru_layers': 2,
+ 'hidden_size': 128,
+ 'ignore_columns': None,
+ 'init_lr': 0.0001,
+ 'log_frequency': 10,
+ 'max_data_size': None,
+ 'max_lr': 0.001,
+ 'metric': 'mae',
+ 'metrics': ['mae'],
+ 'minimize_score': True,
+ 'mpn_shared': False,
+ 'multiclass_num_classes': 3,
+ 'no_atom_descriptor_scaling': False,
+ 'no_bond_features_scaling': False,
+ 'no_cache_mol': False,
+ 'no_cuda': True,
+ 'no_features_scaling': True,
+ 'normalize_matrices': True,
+ 'num_folds': 1,
+ 'num_heads': 6,
+ 'num_lrs': 1,
+ 'num_tasks': 1,
+ 'num_workers': 0,
+ 'number_of_molecules': 2,
+ 'overwrite_default_atom_features': False,
+ 'overwrite_default_bond_features': False,
+ 'pytorch_seed': 0,
+ 'quiet': True,
+ 'save_dir': '/workspace/student-working-copy-results/smoke/flsf-small/flame_model/filled/abs',
+ 'save_preds': False,
+ 'save_smiles_splits': False,
+ 'seed': 0,
+ 'separate_test_adjacency_path': None,
+ 'separate_test_atom_descriptors_path': None,
+ 'separate_test_bond_features_path': None,
+ 'separate_test_coulomb_path': None,
+ 'separate_test_distance_path': None,
+ 'separate_test_features_path': None,
+ 'separate_test_path': None,
+ 'separate_val_adjacency_path': None,
+ 'separate_val_atom_descriptors_path': None,
+ 'separate_val_bond_features_path': None,
+ 'separate_val_coulomb_path': None,
+ 'separate_val_distance_path': None,
+ 'separate_val_features_path': None,
+ 'separate_val_path': '/workspace/student-working-copy-results/smoke/flsf-small/flame_data/abs/valid_filled.csv',
+ 'show_individual_scores': False,
+ 'smiles_columns': ['smiles', 'solvent'],
+ 'split_sizes': (0.8, 0.1, 0.1),
+ 'split_type': 'random',
+ 'sumstyle': False,
+ 'target_columns': None,
+ 'task_names': ['abs'],
+ 'test': False,
+ 'test_fold_index': None,
+ 'train_data_size': None,
+ 'undirected': False,
+ 'use_input_features': False,
+ 'val_fold_index': None,
+ 'warmup_epochs': 0.0}
+Loading data
+Number of tasks = 1
+Fold 0
+Splitting data with seed 0
+Total size = 2,401 | train size = 1,920 | val size = 118 | test size = 481
+Fitting scaler
+Building model 0
+MoleculeModel(
+  (encoder): MPN(
+    (act_func): ReLU()
+    (gru): GRU(728, 128, num_layers=2, batch_first=True)
+    (drop): Dropout(p=0.1, inplace=False)
+    (encoder): ModuleList(
+      (0-1): 2 x MPNEncoder(
+        (dropout_layer): Dropout(p=0.1, inplace=False)
+        (act_func): ReLU()
+        (W_i): Linear(in_features=147, out_features=128, bias=False)
+        (W_h): Linear(in_features=128, out_features=128, bias=False)
+        (W_o): Linear(in_features=261, out_features=128, bias=True)
+      )
+    )
+  )
+  (ffn): Sequential(
+    (0): Dropout(p=0.1, inplace=False)
+    (1): Linear(in_features=256, out_features=128, bias=True)
+    (2): ReLU()
+    (3): Dropout(p=0.1, inplace=False)
+    (4): Linear(in_features=128, out_features=1, bias=True)
+  )
+)
+Number of parameters = 599,041
+Epoch 0
+Loss = 1.0283e+00, Par_Norm = 46.0730, Grad_Norm = 1.1255, lr_0 = 5.1348e-04
+Loss = 8.7993e-01, Par_Norm = 46.0940, Grad_Norm = 1.0060, lr_0 = 2.8014e-04
+Loss = 8.0793e-01, Par_Norm = 46.1079, Grad_Norm = 1.8529, lr_0 = 1.5283e-04
+Validation mae = 70.344777
+Model 0 best validation mae = 70.344777 on epoch 0
+Model 0 test mae = 60.105587
+Ensemble test mae = 60.105587
+1-fold cross validation
+	Seed 0 ==> test mae = 60.105587
+Overall test mae = 60.105587 +/- 0.000000
+Elapsed time = 0:00:16
+Command line
+python train_flame_filled.py --epochs 1 --cpu-smoke
+Args
+{'activation': 'ReLU',
+ 'adjacency': False,
+ 'adjacency_path': None,
+ 'aggregation': 'mean',
+ 'aggregation_norm': 100,
+ 'atom_attention': True,
+ 'atom_descriptor_scaling': True,
+ 'atom_descriptors': None,
+ 'atom_descriptors_path': None,
+ 'atom_descriptors_size': 0,
+ 'atom_features_size': 0,
+ 'atom_messages': False,
+ 'batch_size': 50,
+ 'bias': False,
+ 'bond_attention': False,
+ 'bond_fast_attention': True,
+ 'bond_feature_scaling': True,
+ 'bond_features_path': None,
+ 'bond_features_size': 0,
+ 'cache_cutoff': 10000,
+ 'checkpoint_dir': None,
+ 'checkpoint_path': None,
+ 'checkpoint_paths': None,
+ 'class_balance': False,
+ 'config_path': None,
+ 'coulomb': False,
+ 'coulomb_path': None,
+ 'crossval_index_dir': None,
+ 'crossval_index_file': None,
+ 'crossval_index_sets': None,
+ 'cuda': False,
+ 'data_path': '/workspace/student-working-copy-results/smoke/flsf-small/flame_data/emi/train_filled.csv',
+ 'dataset_type': 'regression',
+ 'depth': 2,
+ 'device': device(type='cpu'),
+ 'distance': False,
+ 'distance_path': None,
+ 'dropout': 0.1,
+ 'ensemble_size': 1,
+ 'epochs': 1,
+ 'extra_metrics': [],
+ 'f_scale': 0.45,
+ 'features_generator': None,
+ 'features_only': False,
+ 'features_path': None,
+ 'features_scaling': False,
+ 'features_size': None,
+ 'ffn_hidden_size': 128,
+ 'ffn_num_layers': 2,
+ 'final_lr': 0.0001,
+ 'folds_file': None,
+ 'gpu': None,
+ 'grad_clip': None,
+ 'gru_layers': 2,
+ 'hidden_size': 128,
+ 'ignore_columns': None,
+ 'init_lr': 0.0001,
+ 'log_frequency': 10,
+ 'max_data_size': None,
+ 'max_lr': 0.001,
+ 'metric': 'mae',
+ 'metrics': ['mae'],
+ 'minimize_score': True,
+ 'mpn_shared': False,
+ 'multiclass_num_classes': 3,
+ 'no_atom_descriptor_scaling': False,
+ 'no_bond_features_scaling': False,
+ 'no_cache_mol': False,
+ 'no_cuda': True,
+ 'no_features_scaling': True,
+ 'normalize_matrices': True,
+ 'num_folds': 1,
+ 'num_heads': 6,
+ 'num_lrs': 1,
+ 'num_tasks': 1,
+ 'num_workers': 0,
+ 'number_of_molecules': 2,
+ 'overwrite_default_atom_features': False,
+ 'overwrite_default_bond_features': False,
+ 'pytorch_seed': 0,
+ 'quiet': True,
+ 'save_dir': '/workspace/student-working-copy-results/smoke/flsf-small/flame_model/filled/emi',
+ 'save_preds': False,
+ 'save_smiles_splits': False,
+ 'seed': 0,
+ 'separate_test_adjacency_path': None,
+ 'separate_test_atom_descriptors_path': None,
+ 'separate_test_bond_features_path': None,
+ 'separate_test_coulomb_path': None,
+ 'separate_test_distance_path': None,
+ 'separate_test_features_path': None,
+ 'separate_test_path': None,
+ 'separate_val_adjacency_path': None,
+ 'separate_val_atom_descriptors_path': None,
+ 'separate_val_bond_features_path': None,
+ 'separate_val_coulomb_path': None,
+ 'separate_val_distance_path': None,
+ 'separate_val_features_path': None,
+ 'separate_val_path': '/workspace/student-working-copy-results/smoke/flsf-small/flame_data/emi/valid_filled.csv',
+ 'show_individual_scores': False,
+ 'smiles_columns': ['smiles', 'solvent'],
+ 'split_sizes': (0.8, 0.1, 0.1),
+ 'split_type': 'random',
+ 'sumstyle': False,
+ 'target_columns': None,
+ 'task_names': ['emi'],
+ 'test': False,
+ 'test_fold_index': None,
+ 'train_data_size': None,
+ 'undirected': False,
+ 'use_input_features': False,
+ 'val_fold_index': None,
+ 'warmup_epochs': 0.0}
+Loading data
+Number of tasks = 1
+Fold 0
+Splitting data with seed 0
+Total size = 1,886 | train size = 1,508 | val size = 82 | test size = 378
+Fitting scaler
+Building model 0
+MoleculeModel(
+  (encoder): MPN(
+    (act_func): ReLU()
+    (gru): GRU(728, 128, num_layers=2, batch_first=True)
+    (drop): Dropout(p=0.1, inplace=False)
+    (encoder): ModuleList(
+      (0-1): 2 x MPNEncoder(
+        (dropout_layer): Dropout(p=0.1, inplace=False)
+        (act_func): ReLU()
+        (W_i): Linear(in_features=147, out_features=128, bias=False)
+        (W_h): Linear(in_features=128, out_features=128, bias=False)
+        (W_o): Linear(in_features=261, out_features=128, bias=True)
+      )
+    )
+  )
+  (ffn): Sequential(
+    (0): Dropout(p=0.1, inplace=False)
+    (1): Linear(in_features=256, out_features=128, bias=True)
+    (2): ReLU()
+    (3): Dropout(p=0.1, inplace=False)
+    (4): Linear(in_features=128, out_features=1, bias=True)
+  )
+)
+Number of parameters = 599,041
+Epoch 0
+Loss = 9.3082e-01, Par_Norm = 46.0813, Grad_Norm = 1.2256, lr_0 = 4.2987e-04
+Loss = 8.9099e-01, Par_Norm = 46.0976, Grad_Norm = 1.5821, lr_0 = 1.9953e-04
+Loss = 9.2534e-01, Par_Norm = 46.1049, Grad_Norm = 1.3129, lr_0 = 1.0000e-04
+Loss = 1.8496e-01, Par_Norm = 46.1053, Grad_Norm = 1.7162, lr_0 = 1.0000e-04
+Validation mae = 72.559550
+Model 0 best validation mae = 72.559550 on epoch 0
+Model 0 test mae = 59.510009
+Ensemble test mae = 59.510009
+1-fold cross validation
+	Seed 0 ==> test mae = 59.510009
+Overall test mae = 59.510009 +/- 0.000000
+Elapsed time = 0:00:13
+Command line
+python train_flame_filled.py --epochs 1 --cpu-smoke
+Args
+{'activation': 'ReLU',
+ 'adjacency': False,
+ 'adjacency_path': None,
+ 'aggregation': 'mean',
+ 'aggregation_norm': 100,
+ 'atom_attention': True,
+ 'atom_descriptor_scaling': True,
+ 'atom_descriptors': None,
+ 'atom_descriptors_path': None,
+ 'atom_descriptors_size': 0,
+ 'atom_features_size': 0,
+ 'atom_messages': False,
+ 'batch_size': 50,
+ 'bias': False,
+ 'bond_attention': False,
+ 'bond_fast_attention': True,
+ 'bond_feature_scaling': True,
+ 'bond_features_path': None,
+ 'bond_features_size': 0,
+ 'cache_cutoff': 10000,
+ 'checkpoint_dir': None,
+ 'checkpoint_path': None,
+ 'checkpoint_paths': None,
+ 'class_balance': False,
+ 'config_path': None,
+ 'coulomb': False,
+ 'coulomb_path': None,
+ 'crossval_index_dir': None,
+ 'crossval_index_file': None,
+ 'crossval_index_sets': None,
+ 'cuda': False,
+ 'data_path': '/workspace/student-working-copy-results/smoke/flsf-small/flame_data/plqy/train_filled.csv',
+ 'dataset_type': 'regression',
+ 'depth': 2,
+ 'device': device(type='cpu'),
+ 'distance': False,
+ 'distance_path': None,
+ 'dropout': 0.1,
+ 'ensemble_size': 1,
+ 'epochs': 1,
+ 'extra_metrics': [],
+ 'f_scale': 0.45,
+ 'features_generator': None,
+ 'features_only': False,
+ 'features_path': None,
+ 'features_scaling': False,
+ 'features_size': None,
+ 'ffn_hidden_size': 128,
+ 'ffn_num_layers': 2,
+ 'final_lr': 0.0001,
+ 'folds_file': None,
+ 'gpu': None,
+ 'grad_clip': None,
+ 'gru_layers': 2,
+ 'hidden_size': 128,
+ 'ignore_columns': None,
+ 'init_lr': 0.0001,
+ 'log_frequency': 10,
+ 'max_data_size': None,
+ 'max_lr': 0.001,
+ 'metric': 'mae',
+ 'metrics': ['mae'],
+ 'minimize_score': True,
+ 'mpn_shared': False,
+ 'multiclass_num_classes': 3,
+ 'no_atom_descriptor_scaling': False,
+ 'no_bond_features_scaling': False,
+ 'no_cache_mol': False,
+ 'no_cuda': True,
+ 'no_features_scaling': True,
+ 'normalize_matrices': True,
+ 'num_folds': 1,
+ 'num_heads': 6,
+ 'num_lrs': 1,
+ 'num_tasks': 1,
+ 'num_workers': 0,
+ 'number_of_molecules': 2,
+ 'overwrite_default_atom_features': False,
+ 'overwrite_default_bond_features': False,
+ 'pytorch_seed': 0,
+ 'quiet': True,
+ 'save_dir': '/workspace/student-working-copy-results/smoke/flsf-small/flame_model/filled/plqy',
+ 'save_preds': False,
+ 'save_smiles_splits': False,
+ 'seed': 0,
+ 'separate_test_adjacency_path': None,
+ 'separate_test_atom_descriptors_path': None,
+ 'separate_test_bond_features_path': None,
+ 'separate_test_coulomb_path': None,
+ 'separate_test_distance_path': None,
+ 'separate_test_features_path': None,
+ 'separate_test_path': None,
+ 'separate_val_adjacency_path': None,
+ 'separate_val_atom_descriptors_path': None,
+ 'separate_val_bond_features_path': None,
+ 'separate_val_coulomb_path': None,
+ 'separate_val_distance_path': None,
+ 'separate_val_features_path': None,
+ 'separate_val_path': '/workspace/student-working-copy-results/smoke/flsf-small/flame_data/plqy/valid_filled.csv',
+ 'show_individual_scores': False,
+ 'smiles_columns': ['smiles', 'solvent'],
+ 'split_sizes': (0.8, 0.1, 0.1),
+ 'split_type': 'random',
+ 'sumstyle': False,
+ 'target_columns': None,
+ 'task_names': ['plqy'],
+ 'test': False,
+ 'test_fold_index': None,
+ 'train_data_size': None,
+ 'undirected': False,
+ 'use_input_features': False,
+ 'val_fold_index': None,
+ 'warmup_epochs': 0.0}
+Loading data
+Number of tasks = 1
+Fold 0
+Splitting data with seed 0
+Total size = 1,645 | train size = 1,316 | val size = 68 | test size = 329
+Fitting scaler
+Building model 0
+MoleculeModel(
+  (encoder): MPN(
+    (act_func): ReLU()
+    (gru): GRU(728, 128, num_layers=2, batch_first=True)
+    (drop): Dropout(p=0.1, inplace=False)
+    (encoder): ModuleList(
+      (0-1): 2 x MPNEncoder(
+        (dropout_layer): Dropout(p=0.1, inplace=False)
+        (act_func): ReLU()
+        (W_i): Linear(in_features=147, out_features=128, bias=False)
+        (W_h): Linear(in_features=128, out_features=128, bias=False)
+        (W_o): Linear(in_features=261, out_features=128, bias=True)
+      )
+    )
+  )
+  (ffn): Sequential(
+    (0): Dropout(p=0.1, inplace=False)
+    (1): Linear(in_features=256, out_features=128, bias=True)
+    (2): ReLU()
+    (3): Dropout(p=0.1, inplace=False)
+    (4): Linear(in_features=128, out_features=1, bias=True)
+  )
+)
+Number of parameters = 599,041
+Epoch 0
+Loss = 1.0824e+00, Par_Norm = 46.0597, Grad_Norm = 1.3620, lr_0 = 3.7751e-04
+Loss = 1.0255e+00, Par_Norm = 46.0646, Grad_Norm = 0.9644, lr_0 = 1.5571e-04
+Validation mae = 0.292641
+Model 0 best validation mae = 0.292641 on epoch 0
+Model 0 test mae = 0.240024
+Ensemble test mae = 0.240024
+1-fold cross validation
+	Seed 0 ==> test mae = 0.240024
+Overall test mae = 0.240024 +/- 0.000000
+Elapsed time = 0:00:11
+Command line
+python train_flame_filled.py --epochs 1 --cpu-smoke
+Args
+{'activation': 'ReLU',
+ 'adjacency': False,
+ 'adjacency_path': None,
+ 'aggregation': 'mean',
+ 'aggregation_norm': 100,
+ 'atom_attention': True,
+ 'atom_descriptor_scaling': True,
+ 'atom_descriptors': None,
+ 'atom_descriptors_path': None,
+ 'atom_descriptors_size': 0,
+ 'atom_features_size': 0,
+ 'atom_messages': False,
+ 'batch_size': 50,
+ 'bias': False,
+ 'bond_attention': False,
+ 'bond_fast_attention': True,
+ 'bond_feature_scaling': True,
+ 'bond_features_path': None,
+ 'bond_features_size': 0,
+ 'cache_cutoff': 10000,
+ 'checkpoint_dir': None,
+ 'checkpoint_path': None,
+ 'checkpoint_paths': None,
+ 'class_balance': False,
+ 'config_path': None,
+ 'coulomb': False,
+ 'coulomb_path': None,
+ 'crossval_index_dir': None,
+ 'crossval_index_file': None,
+ 'crossval_index_sets': None,
+ 'cuda': False,
+ 'data_path': '/workspace/student-working-copy-results/smoke/flsf-small/flame_data/e_log/train_filled.csv',
+ 'dataset_type': 'regression',
+ 'depth': 2,
+ 'device': device(type='cpu'),
+ 'distance': False,
+ 'distance_path': None,
+ 'dropout': 0.1,
+ 'ensemble_size': 1,
+ 'epochs': 1,
+ 'extra_metrics': [],
+ 'f_scale': 0.45,
+ 'features_generator': None,
+ 'features_only': False,
+ 'features_path': None,
+ 'features_scaling': False,
+ 'features_size': None,
+ 'ffn_hidden_size': 128,
+ 'ffn_num_layers': 2,
+ 'final_lr': 0.0001,
+ 'folds_file': None,
+ 'gpu': None,
+ 'grad_clip': None,
+ 'gru_layers': 2,
+ 'hidden_size': 128,
+ 'ignore_columns': None,
+ 'init_lr': 0.0001,
+ 'log_frequency': 10,
+ 'max_data_size': None,
+ 'max_lr': 0.001,
+ 'metric': 'mae',
+ 'metrics': ['mae'],
+ 'minimize_score': True,
+ 'mpn_shared': False,
+ 'multiclass_num_classes': 3,
+ 'no_atom_descriptor_scaling': False,
+ 'no_bond_features_scaling': False,
+ 'no_cache_mol': False,
+ 'no_cuda': True,
+ 'no_features_scaling': True,
+ 'normalize_matrices': True,
+ 'num_folds': 1,
+ 'num_heads': 6,
+ 'num_lrs': 1,
+ 'num_tasks': 1,
+ 'num_workers': 0,
+ 'number_of_molecules': 2,
+ 'overwrite_default_atom_features': False,
+ 'overwrite_default_bond_features': False,
+ 'pytorch_seed': 0,
+ 'quiet': True,
+ 'save_dir': '/workspace/student-working-copy-results/smoke/flsf-small/flame_model/filled/e_log',
+ 'save_preds': False,
+ 'save_smiles_splits': False,
+ 'seed': 0,
+ 'separate_test_adjacency_path': None,
+ 'separate_test_atom_descriptors_path': None,
+ 'separate_test_bond_features_path': None,
+ 'separate_test_coulomb_path': None,
+ 'separate_test_distance_path': None,
+ 'separate_test_features_path': None,
+ 'separate_test_path': None,
+ 'separate_val_adjacency_path': None,
+ 'separate_val_atom_descriptors_path': None,
+ 'separate_val_bond_features_path': None,
+ 'separate_val_coulomb_path': None,
+ 'separate_val_distance_path': None,
+ 'separate_val_features_path': None,
+ 'separate_val_path': '/workspace/student-working-copy-results/smoke/flsf-small/flame_data/e_log/valid_filled.csv',
+ 'show_individual_scores': False,
+ 'smiles_columns': ['smiles', 'solvent'],
+ 'split_sizes': (0.8, 0.1, 0.1),
+ 'split_type': 'random',
+ 'sumstyle': False,
+ 'target_columns': None,
+ 'task_names': ['e_log'],
+ 'test': False,
+ 'test_fold_index': None,
+ 'train_data_size': None,
+ 'undirected': False,
+ 'use_input_features': False,
+ 'val_fold_index': None,
+ 'warmup_epochs': 0.0}
+Loading data
+Number of tasks = 1
+Fold 0
+Splitting data with seed 0
+Total size = 2,469 | train size = 1,975 | val size = 84 | test size = 494
+Fitting scaler
+Building model 0
+MoleculeModel(
+  (encoder): MPN(
+    (act_func): ReLU()
+    (gru): GRU(728, 128, num_layers=2, batch_first=True)
+    (drop): Dropout(p=0.1, inplace=False)
+    (encoder): ModuleList(
+      (0-1): 2 x MPNEncoder(
+        (dropout_layer): Dropout(p=0.1, inplace=False)
+        (act_func): ReLU()
+        (W_i): Linear(in_features=147, out_features=128, bias=False)
+        (W_h): Linear(in_features=128, out_features=128, bias=False)
+        (W_o): Linear(in_features=261, out_features=128, bias=True)
+      )
+    )
+  )
+  (ffn): Sequential(
+    (0): Dropout(p=0.1, inplace=False)
+    (1): Linear(in_features=256, out_features=128, bias=True)
+    (2): ReLU()
+    (3): Dropout(p=0.1, inplace=False)
+    (4): Linear(in_features=128, out_features=1, bias=True)
+  )
+)
+Number of parameters = 599,041
+Epoch 0
+Loss = 1.1081e+00, Par_Norm = 46.0746, Grad_Norm = 3.4919, lr_0 = 5.2233e-04
+Loss = 9.6152e-01, Par_Norm = 46.0858, Grad_Norm = 2.5469, lr_0 = 2.8943e-04
+Loss = 7.7321e-01, Par_Norm = 46.0908, Grad_Norm = 1.3372, lr_0 = 1.6037e-04
+Validation mae = 0.718322
+Model 0 best validation mae = 0.718322 on epoch 0
+Model 0 test mae = 0.732057
+Ensemble test mae = 0.732057
+1-fold cross validation
+	Seed 0 ==> test mae = 0.732057
+Overall test mae = 0.732057 +/- 0.000000
+Elapsed time = 0:00:21

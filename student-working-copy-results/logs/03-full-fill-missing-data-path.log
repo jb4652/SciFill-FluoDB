@@ -1,0 +1,12 @@
+设备: cpu
+/workspace/student-working-copy-results/.venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:382: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+seed 0 预测完成
+回填格数(每性质): [12937 16971 21101 16532]
+Traceback (most recent call last):
+  File "/workspace/SciFill-FluoDB/student-working-copy/fill_train.py", line 128, in <module>
+    main()
+  File "/workspace/SciFill-FluoDB/student-working-copy/fill_train.py", line 100, in main
+    with open(args.data, encoding='utf-8-sig') as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/agent/FLAME-main/FLAME/dataprocess/FluoDB.csv'

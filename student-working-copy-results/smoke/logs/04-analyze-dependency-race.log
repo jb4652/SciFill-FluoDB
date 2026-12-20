@@ -1,0 +1,30 @@
+/workspace/student-working-copy-results/.venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:382: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+已保存全表预测 -> ~/AC/graph/fill_preds.npz
+
+====================================================================================================
+按集成标准差分桶的补全误差(train 监督格, 模型见过这些标签, 误差偏乐观)
+====================================================================================================
+Traceback (most recent call last):
+  File "/workspace/SciFill-FluoDB/student-working-copy/analyze_fill.py", line 111, in <module>
+    main()
+  File "/workspace/SciFill-FluoDB/student-working-copy/analyze_fill.py", line 88, in main
+    qs = np.quantile(std, [0.25, 0.5, 0.75])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/student-working-copy-results/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py", line 4509, in quantile
+  File "/workspace/student-working-copy-results/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py", line 4523, in _quantile_unchecked
+  File "/workspace/student-working-copy-results/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py", line 3893, in _ureduce
+  File "/workspace/student-working-copy-results/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py", line 4682, in _quantile_ureduce_func
+  File "/workspace/student-working-copy-results/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py", line 4800, in _quantile
+  File "/workspace/student-working-copy-results/.venv/lib/python3.12/site-packages/numpy/lib/_arraysetops_impl.py", line 296, in unique
+  File "/workspace/student-working-copy-results/.venv/lib/python3.12/site-packages/numpy/lib/_arraysetops_impl.py", line 367, in _unique1d
+  File "/workspace/student-working-copy-results/.venv/lib/python3.12/site-packages/numpy/__init__.py", line 720, in __getattr__
+  File "/workspace/student-working-copy-results/.venv/lib/python3.12/site-packages/numpy/ma/__init__.py", line 42, in <module>
+    from . import core
+  File "/workspace/student-working-copy-results/.venv/lib/python3.12/site-packages/numpy/ma/core.py", line 37, in <module>
+    from numpy.lib.function_base import angle
+  File "/workspace/student-working-copy-results/.venv/lib/python3.12/site-packages/numpy/lib/function_base.py", line 25, in <module>
+    from numpy.lib.twodim_base import diag
+  File "/workspace/student-working-copy-results/.venv/lib/python3.12/site-packages/numpy/lib/twodim_base.py", line 15, in <module>
+    from numpy.lib.stride_tricks import broadcast_to
+ImportError: cannot import name 'broadcast_to' from 'numpy.lib.stride_tricks' (/workspace/student-working-copy-results/.venv/lib/python3.12/site-packages/numpy/lib/stride_tricks.py)
