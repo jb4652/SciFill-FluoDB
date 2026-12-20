@@ -14,6 +14,7 @@ AC 实验 第 10 步：经典插补基线(MICE / MissForest / KNN) + 与 HGNN �
 """
 import argparse
 import csv
+from experiment_paths import flame_path, results_path
 import os
 
 import numpy as np
@@ -26,8 +27,8 @@ PROPS = [('absorption/nm', 'abs'), ('emission/nm', 'emi'),
          ('plqy', 'plqy'), ('e/m-1cm-1', 'e_log')]
 QS = [0.25, 0.15, 0.5, 0.5]        # 与 HGNN 最终配置一致
 N_REP = 5                          # 不确定性重复次数
-BASE = os.path.expanduser('~/AC')
-DATA = os.path.expanduser('~/FLAME-main/FLAME/dataprocess/FluoDB.csv')
+BASE = results_path()
+DATA = flame_path('FLAME/dataprocess/FluoDB.csv')
 
 
 def parse_args():

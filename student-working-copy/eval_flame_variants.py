@@ -4,13 +4,14 @@ AC 实验 第 12 步：5 变体(base/filled/knn/mice/mf)下游指标对比
 用法(flame 环境): python ~/AC/eval_flame_variants.py
 """
 import csv
+from experiment_paths import results_path
 import os
 
 import numpy as np
 
 TASKS = ['abs', 'emi', 'plqy', 'e_log']
 VARIANTS = ['base', 'filled', 'knn', 'mice', 'mf', 'auto', 'auto_k10', 'achen', 'gnn']
-BASE = os.path.expanduser('~/AC')
+BASE = results_path()
 
 
 def read_csv(path):

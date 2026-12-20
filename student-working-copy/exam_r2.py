@@ -4,6 +4,7 @@
 """
 import csv
 import json
+from experiment_paths import flame_path, results_path
 import os
 
 import numpy as np
@@ -12,8 +13,8 @@ from sklearn.experimental import enable_iterative_imputer  # noqa: F401
 from sklearn.impute import IterativeImputer
 from sklearn.neighbors import KNeighborsRegressor
 
-BASE = os.path.expanduser('~/AC')
-DATA = os.path.expanduser('~/FLAME-main/FLAME/dataprocess/FluoDB.csv')
+BASE = results_path()
+DATA = flame_path('FLAME/dataprocess/FluoDB.csv')
 PROPS = ['abs', 'emi', 'plqy', 'e_log']
 N_REP = 5
 

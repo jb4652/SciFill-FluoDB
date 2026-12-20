@@ -7,6 +7,7 @@ AC 实验 第 7 步：选择性回填(高置信格) + 观测行过采样 -> 重�
 """
 import argparse
 import csv
+from experiment_paths import flame_path, results_path
 import os
 
 import numpy as np
@@ -28,9 +29,8 @@ def parse_args():
     p.add_argument('--miss-q', type=float, default=None,
                    help='缺失格自身 std 分位(回填模型最确定的该比例缺失格, 如 0.25); '
                         '默认 None = 用监督格 std 分位(旧协议)')
-    p.add_argument('--base', default=os.path.expanduser('~/AC'))
-    p.add_argument('--data', default=os.path.expanduser(
-        '~/FLAME-main/FLAME/dataprocess/FluoDB.csv'))
+    p.add_argument('--base', default=results_path())
+    p.add_argument('--data', default=flame_path('FLAME/dataprocess/FluoDB.csv'))
     return p.parse_args()
 
 

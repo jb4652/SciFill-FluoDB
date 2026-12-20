@@ -9,11 +9,12 @@ AC 实验 第 15 步：多种子下游统计确认
 """
 import argparse
 import glob
+from experiment_paths import flame_path, results_path
 import os
 import shutil
 import sys
 
-sys.path.insert(0, os.path.expanduser('~/FLAME-main'))
+sys.path.insert(0, flame_path())
 from FLAME.train.flsf.cross_validate import cross_validate  # noqa: E402
 from FLAME.train.flsf.run_training import run_training  # noqa: E402
 from FLAME.flsf.args import TrainArgs  # noqa: E402
@@ -23,9 +24,9 @@ TASKS = ['abs', 'emi', 'plqy', 'e_log']
 VARIANTS = ['base', 'filled', 'auto', 'auto_k10', 'knn', 'mice', 'mf',
             'knn_own', 'mice_own', 'mf_own', 'achen', 'gnn']
 EPOCHS = 50
-BASE = os.path.expanduser('~/AC/flame_data')
-MODEL = os.path.expanduser('~/AC/flame_model')
-PREDS = os.path.expanduser('~/AC/flame_preds')
+BASE = results_path('flame_data')
+MODEL = results_path('flame_model')
+PREDS = results_path('flame_preds')
 
 
 def train_with_seed(model_path, train_csv, valid_csv, test_csv, sd):

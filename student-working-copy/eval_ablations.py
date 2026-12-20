@@ -7,12 +7,13 @@ full 行 rho 优先读 preds_s*.npz, 没有则回退 preds_full_new_s*.npz
 输出: ~/AC/models/ablation.json + 控制台汇总
 """
 import json
+from experiment_paths import results_path
 import os
 
 import numpy as np
 from scipy.stats import spearmanr, ttest_rel
 
-BASE = os.path.expanduser('~/AC')
+BASE = results_path()
 PROPS = ['abs', 'emi', 'plqy', 'e_log']
 JSON_KEY = {'abs': 'abs(nm)', 'emi': 'emi(nm)', 'plqy': 'plqy',
             'e_log': 'e(log10)'}

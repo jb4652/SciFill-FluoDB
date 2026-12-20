@@ -9,6 +9,7 @@ AC 实验 第 1 步：FLAME/dataprocess/FluoDB.csv -> 异构图数据
 """
 import argparse
 import csv
+from experiment_paths import flame_path, results_path
 import os
 import pickle
 
@@ -27,9 +28,8 @@ CALC = MoleculeDescriptors.MolecularDescriptorCalculator(DNAMES)
 
 def parse_args():
     p = argparse.ArgumentParser()
-    p.add_argument('--data', default=os.path.expanduser(
-        '~/FLAME-main/FLAME/dataprocess/FluoDB.csv'))
-    p.add_argument('--out', default=os.path.expanduser('~/AC/graph'))
+    p.add_argument('--data', default=flame_path('FLAME/dataprocess/FluoDB.csv'))
+    p.add_argument('--out', default=results_path('graph'))
     p.add_argument('--k-dye', type=int, default=9,
                    help='染料 kNN 邻居数(含自身, 相似边)')
     p.add_argument('--k-solv', type=int, default=6,

@@ -10,6 +10,7 @@ AC 实验 第 3 步：3 种子集成预测 + 只回填 train 缺失值 -> FLAME 
 """
 import argparse
 import csv
+from experiment_paths import flame_path, results_path
 import os
 import pickle
 
@@ -25,12 +26,11 @@ SEEDS = [0, 1, 2]
 
 def parse_args():
     p = argparse.ArgumentParser()
-    p.add_argument('--graph', default=os.path.expanduser('~/AC/graph/graph.npz'))
-    p.add_argument('--meta', default=os.path.expanduser('~/AC/graph/meta.pkl'))
-    p.add_argument('--data', default=os.path.expanduser(
-        '~/FLAME-main/FLAME/dataprocess/FluoDB.csv'))
-    p.add_argument('--models', default=os.path.expanduser('~/AC/models'))
-    p.add_argument('--out', default=os.path.expanduser('~/AC/flame_data'))
+    p.add_argument('--graph', default=results_path('graph/graph.npz'))
+    p.add_argument('--meta', default=results_path('graph/meta.pkl'))
+    p.add_argument('--data', default=flame_path('FLAME/dataprocess/FluoDB.csv'))
+    p.add_argument('--models', default=results_path('models'))
+    p.add_argument('--out', default=results_path('flame_data'))
     p.add_argument('--hidden', type=int, default=192)
     p.add_argument('--nlayers', type=int, default=3)
     p.add_argument('--nhead', type=int, default=4)

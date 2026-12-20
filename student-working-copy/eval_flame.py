@@ -7,13 +7,15 @@ AC 实验 第 5 步：base vs filled 的 FLAME 测试集指标对比
   ~/AC/flame_data/{task}/test_base.csv            (真实标签, 列 smiles, solvent, {task})
 输出: MAE/RMSE/R2 对比表 + 每任务结论
 """
+import argparse
 import csv
+from experiment_paths import results_path
 import os
 
 import numpy as np
 
 TASKS = ['abs', 'emi', 'plqy', 'e_log']
-BASE = os.path.expanduser('~/AC')
+BASE = results_path()
 UNITS = {'abs': 'nm', 'emi': 'nm', 'plqy': '', 'e_log': 'log10'}
 
 
@@ -23,12 +25,15 @@ def read_csv(path):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--tasks', nargs='+', choices=TASKS, default=TASKS)
+    args = parser.parse_args()
     print('=' * 100)
     print('FLAME(FLSF) 测试集对比: base(未补全) vs filled(HGNN 补全)')
     print('=' * 100)
     print('%-8s %6s | %-30s | %-30s | %s' % (
         '任务', 'n', 'base MAE/RMSE/R2', 'filled MAE/RMSE/R2', '结论'))
-    for task in TASKS:
+    for task in args.tasks:
         truth = read_csv(os.path.join(BASE, 'flame_data', task, 'test_base.csv'))
         y = np.array([float(r[task]) for r in truth])
         stats = {}
@@ -36,6 +41,10 @@ def main():
             pred = read_csv(os.path.join(
                 BASE, 'flame_preds', variant, '%s_test.csv' % task))
             assert len(pred) == len(y), '%s/%s 行数不一致' % (variant, task)
+            keys = ('smiles', 'solvent')
+            if any(tuple(p[k] for k in keys) != tuple(t[k] for k in keys)
+                   for p, t in zip(pred, truth)):
+                raise ValueError(f'{variant}/{task}: prediction keys or row order differ from test labels')
             p = np.array([float(r[task]) for r in pred])
             mae = float(np.mean(np.abs(p - y)))
             rmse = float(np.sqrt(np.mean((p - y) ** 2)))

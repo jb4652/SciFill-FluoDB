@@ -11,6 +11,7 @@ AC-HEN(lit_achen_s{s}.pt) / GNNACRec(lit_gnn_s{s}.pt) -> graph/fill_preds_{achen
 输出: ~/AC/graph/fill_preds_{achen,gnn}.npz(Pmean/Pstd), 分桶表
 """
 import argparse
+from experiment_paths import results_path
 import os
 
 import numpy as np
@@ -21,7 +22,7 @@ import adapt_gnnacrec as ag
 
 PROPS = ['abs(nm)', 'emi(nm)', 'plqy', 'e(log10)']
 SEEDS = [0, 1, 2, 3, 4]
-BASE = os.path.expanduser('~/AC')
+BASE = results_path()
 # 与 adapt_achen/adapt_gnnacrec 默认超参一致(不动命令行)
 AC_ARGS = dict(hid=256, nhead=8, topk=4, batch=16, context=4)
 GNN_ARGS = dict(dim=64, topk=8, walk_length=4, num_walks=10, K=16)

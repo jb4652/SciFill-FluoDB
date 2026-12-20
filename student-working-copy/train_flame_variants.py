@@ -6,18 +6,19 @@ AC 实验 第 11 步：经典插补基线(knn/mice/mf)的下游 FLSF 重训 + �
   PYTHONPATH=~/FLAME-main CUDA_VISIBLE_DEVICES=0 nohup python ~/AC/train_flame_variants.py > ~/AC/flame_variants.log 2>&1 &
 输出: ~/AC/flame_model/{knn,mice,mf}/{task}/, ~/AC/flame_preds/{knn,mice,mf}/{task}_test.csv
 """
+from experiment_paths import flame_path, results_path
 import os
 import sys
 
-sys.path.insert(0, os.path.expanduser('~/FLAME-main'))
+sys.path.insert(0, flame_path())
 from FLAME import flsf_train, flsf_predict  # noqa: E402
 
 TASKS = ['abs', 'emi', 'plqy', 'e_log']
 VARIANTS = ['filled', 'knn', 'mice', 'mf', 'auto', 'auto_k10', 'achen', 'gnn']
 EPOCHS = 50
-BASE = os.path.expanduser('~/AC/flame_data')
-MODEL = os.path.expanduser('~/AC/flame_model')
-PREDS = os.path.expanduser('~/AC/flame_preds')
+BASE = results_path('flame_data')
+MODEL = results_path('flame_model')
+PREDS = results_path('flame_preds')
 
 for variant in VARIANTS:
     for task in TASKS:

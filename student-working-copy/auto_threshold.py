@@ -14,6 +14,7 @@ TC-q: 尾部检测在分位空间取阈值(尺度不变, 对任何补全器的�
 """
 import argparse
 import csv
+from experiment_paths import flame_path, results_path
 import os
 
 import numpy as np
@@ -26,8 +27,8 @@ MANUAL_Q = [0.25, 0.15, 0.5, 0.5]        # 手动调参最优(下游第 5 轮)
 K_CANDS = [1.2, 1.4, 2.0]                # TC 准则候选系数
 N_BINS = 10
 OVER = 3                                 # 观测行过采样倍数(与手动最终配置一致)
-BASE = os.path.expanduser('~/AC')
-DATA = os.path.expanduser('~/FLAME-main/FLAME/dataprocess/FluoDB.csv')
+BASE = results_path()
+DATA = flame_path('FLAME/dataprocess/FluoDB.csv')
 
 
 def parse_args():

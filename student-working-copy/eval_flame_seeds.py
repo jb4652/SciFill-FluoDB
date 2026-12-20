@@ -4,6 +4,7 @@ AC 实验 第 15 步(评估)：多种子下游对比(s0 现有 + s1/s2 补训)
 用法(flame 环境): python ~/AC/eval_flame_seeds.py
 """
 import csv
+from experiment_paths import results_path
 import os
 
 import numpy as np
@@ -11,7 +12,7 @@ import numpy as np
 TASKS = ['abs', 'emi', 'plqy', 'e_log']
 VARIANTS = ['base', 'filled', 'auto', 'auto_k10', 'knn', 'mice', 'mf',
             'knn_own', 'mice_own', 'mf_own', 'achen', 'gnn']
-BASE = os.path.expanduser('~/AC')
+BASE = results_path()
 
 
 def read_csv(path):

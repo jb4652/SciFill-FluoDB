@@ -22,6 +22,9 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--only', default='', help='只跑指定变体(逗号分隔)')
     p.add_argument('--seeds', default='', help='指定种子(逗号分隔), 默认 0-4')
+    p.add_argument('--epochs', type=int, default=400)
+    p.add_argument('--eval-every', type=int, default=5)
+    p.add_argument('--device', default='cuda:0')
     args = p.parse_args()
 
     variants = VARIANTS
@@ -30,10 +33,12 @@ def main():
         variants = [(t, f) for t, f in VARIANTS if t in keep]
     seeds = ([int(x) for x in args.seeds.split(',')] if args.seeds else SEEDS)
 
-    script = os.path.expanduser('~/AC/train_impute.py')
+    script = os.path.join(os.path.dirname(__file__), 'train_impute.py')
     for tag, flags in variants:
         for sd in seeds:
-            cmd = [sys.executable, script, '--tag', tag, '--seed', str(sd)] + flags
+            cmd = [sys.executable, script, '--tag', tag, '--seed', str(sd),
+                   '--epochs', str(args.epochs), '--eval-every', str(args.eval_every),
+                   '--device', args.device] + flags
             print('>>>', ' '.join(cmd), flush=True)
             r = subprocess.run(cmd)
             if r.returncode != 0:

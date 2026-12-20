@@ -19,6 +19,7 @@ AC 实验 文献基准 1: AC-HEN 原版架构移植(KBS 251(2022)109171, github.
 import argparse
 import json
 import math
+from experiment_paths import results_path
 import os
 
 import numpy as np
@@ -32,8 +33,8 @@ PROP_NAMES = ['abs(nm)', 'emi(nm)', 'plqy', 'e(log10)']
 
 def parse_args():
     p = argparse.ArgumentParser()
-    p.add_argument('--graph', default=os.path.expanduser('~/AC/graph/graph.npz'))
-    p.add_argument('--out', default=os.path.expanduser('~/AC/models'))
+    p.add_argument('--graph', default=results_path('graph/graph.npz'))
+    p.add_argument('--out', default=results_path('models'))
     p.add_argument('--seed', type=int, default=0)
     p.add_argument('--epochs', type=int, default=40)        # 原文 epoch=40
     p.add_argument('--lr', type=float, default=1e-3)        # 原文

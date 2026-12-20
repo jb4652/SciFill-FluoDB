@@ -9,6 +9,7 @@ AC 实验 第 6 步(诊断)：集成标准差 vs 补全真实误差 分桶分析
 输出: ~/AC/graph/fill_preds[_mnar].npz(全表 5 种子均值+标准差), 分桶表
 """
 import argparse
+from experiment_paths import results_path
 import os
 
 import numpy as np
@@ -16,7 +17,7 @@ import torch
 
 PROPS = ['abs(nm)', 'emi(nm)', 'plqy', 'e(log10)']
 SEEDS = [0, 1, 2, 3, 4]
-BASE = os.path.expanduser('~/AC')
+BASE = results_path()
 
 
 def parse_args():

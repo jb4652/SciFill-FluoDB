@@ -13,6 +13,7 @@ AC 实验 第 2 步：组合 HGNN 补全器训练 + 掩码恢复评估(含 kNN/�
 """
 import argparse
 import json
+from experiment_paths import results_path
 import os
 
 import numpy as np
@@ -25,8 +26,8 @@ PROP_NAMES = ['abs(nm)', 'emi(nm)', 'plqy', 'e(log10)']
 
 def parse_args():
     p = argparse.ArgumentParser()
-    p.add_argument('--graph', default=os.path.expanduser('~/AC/graph/graph.npz'))
-    p.add_argument('--out', default=os.path.expanduser('~/AC/models'))
+    p.add_argument('--graph', default=results_path('graph/graph.npz'))
+    p.add_argument('--out', default=results_path('models'))
     p.add_argument('--seed', type=int, default=0)
     p.add_argument('--epochs', type=int, default=400)
     p.add_argument('--lr', type=float, default=1e-3)
