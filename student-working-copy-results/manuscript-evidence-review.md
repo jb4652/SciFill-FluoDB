@@ -28,7 +28,7 @@
 | ΦPL | 63.8% | 30,074 | 60.33% |
 | log₁₀ ε | 44.2% | 23,578 | 47.30% |
 
-四项完备的记录为 7,919 条，占 15.88%。初稿的数值大体接近 Full 的口径，且当前归档没有证据表明图 2a 使用了哪一版原始统计。建议用实际训练输入重绘图 2a，并把 Full 和 Lite 的分母写清。当前跑法读取发布 CSV、检查染料 SMILES，并以原始字符串做节点索引，没有重新执行并核验初稿所述的 canonicalization 流程。[全量建图日志](logs/01-build-graph.log) · [建图代码](../student-working-copy/build_graph.py) · [Full/Lite 审计](../docs/fluodb-audit.md)
+四项完备的记录为 7,919 条，占 15.89%。初稿的数值大体接近 Full 的口径，且当前归档没有证据表明图 2a 使用了哪一版原始统计。建议用实际训练输入重绘图 2a，并把 Full 和 Lite 的分母写清。当前跑法读取发布 CSV、检查染料 SMILES，并以原始字符串做节点索引，没有重新执行并核验初稿所述的 canonicalization 流程。[全量建图日志](logs/01-build-graph.log) · [建图代码](../student-working-copy/build_graph.py) · [Full/Lite 审计](../docs/fluodb-audit.md)
 
 §3.1 的五折缺失分类、近 1 的 AUC 没有在本轮复现。数据审计显示缺失与数据来源显著相关。若 AUC 结果成立，它说明缺失指示与已观测特征存在关联。MNAR 还要求论证在给定可观测量后，缺失仍依赖未观测值或其他未观测因素。可以写“缺失与分子结构或数据来源耦合”，并报告按分子、骨架或来源分组的验证，以衡量对新分子和新数据来源的可推广性。[数据审计](../docs/fluodb-audit.md)
 
